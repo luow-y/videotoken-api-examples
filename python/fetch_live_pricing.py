@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Fetch live published USD rates from VideoToken (no API key required).
+
+Usage:
+    python3 python/fetch_live_pricing.py
+    python3 python/fetch_live_pricing.py --clips 1000 --duration 5
+"""
+
+import argparse
+import json
+import urllib.request
+from typing import Optional
+
+PRICING_URL = "https://video-token.cc/api/pricing"
+
+
+def fetch_pricing() -> dict:
+    req = urllib.request.Request(
+        PRICING_URL,
+        headers={"User-Agent": "Mozilla/5.0 VideoToken-Examples/1.0", "Accept": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def find_rate(models: list, model_id: str, spec: str) -> Optional[float]:
+    for m in models:
+        if m.get("model_name") != model_id:
+            continue
+        for p in m.get("prices", []):
+            if (
+                str(p.get("currency", "")).upper() == "USD"
+                and p.get("spec_key") == spec
+                and p.get("meter") == "seconds"
+                and p.get("input_mode") != "with_video"
+            ):
+                rate = float(p["rate"])
+                unit = float(p.get("unit_size") or 1)
+                return rate / unit
+    return None
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Inspect live VideoToken USD pricing.")
+    parser.add_argument("--clips", type=int, default=1000, help="Monthly clip volume for cost estimate")
+    parser.add_argument("--duration", type=int, default=5, help="Seconds per clip")
+    args = parser.parse_args()
+
+    payload = fetch_pricing()
+    models = payload.get("data", [])
+    print(f"Fetched {len(models)} published models from {PRICING_URL}\n")
+    print(f"{'Model ID':<38} {'Category':<8} {'Live USD Rates'}")
+    print("-" * 108)
+    for m in models:
+        rates = []
+        seen = set()
+        for p in m.get("prices", []):
+            if str(p.get("currency", "")).upper() != "USD":
+                continue
+            r = round(float(p["rate"]), 4)
+            unit = p.get("meter", "")
+            spec = p.get("spec_key", "default")
+            item = f"{spec}: ${r:g}/{unit}"
+            if item in seen:
+                continue
+            seen.add(item)
+            rates.append(item)
+        print(f"{m.get('model_name', ''):<38} {m.get('category', ''):<8} {' · '.join(rates[:4])}")
+
+    s720 = find_rate(models, "dreamina-seedance-2-5-cheap", "720p")
+    w720 = find_rate(models, "wan3.0-video", "720p")
+    total_sec = args.clips * args.duration
+
+    print(f"\nEstimated cost for {args.clips:,} x {args.duration}s 720p clips ({total_sec:,} seconds):")
+    if s720 is not None:
+        print(f"  Seedance 2.5 Value (dreamina-seedance-2-5-cheap): ${s720:.4f}/s -> ${s720 * total_sec:,.2f}/mo")
+        print(f"    vs BytePlus Official (~$0.23/s):                $0.2300/s -> ${0.23 * total_sec:,.2f}/mo")
+    if w720 is not None:
+        print(f"  Alibaba Wan 3.0 (wan3.0-video):                   ${w720:.4f}/s -> ${w720 * total_sec:,.2f}/mo")
+        print(f"    vs Alibaba Cloud Official ($0.0909/s):          $0.0909/s -> ${0.0909 * total_sec:,.2f}/mo")
+
+
+if __name__ == "__main__":
+    main()
