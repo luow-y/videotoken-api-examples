@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency Node.js 20+ example for VideoToken AI Video API.
- * Switch between Seedance 2.5 and Alibaba Wan 3.0 by changing --model only.
+ * Automatically picks the matching protocol for Official Recommended Seedance 2.5
+ * (`POST /v1/videos/generations` -> `GET /v1/tasks/{task_id}`) vs Value Seedance &
+ * Alibaba Wan 3.0 (`POST /v1/videos` -> `GET /v1/videos/{id}`).
  *
  * Usage:
  *   export VIDEOTOKEN_API_KEY="vt_live_..."
+ *   node node/generate_video.mjs --model seedance-2-5 --resolution 720p --duration 5
  *   node node/generate_video.mjs --model dreamina-seedance-2-5-cheap --resolution 720p --duration 5
  *   node node/generate_video.mjs --model wan3.0-video --resolution 720p --duration 5
  */
@@ -25,7 +28,7 @@ if (!API_KEY) {
   process.exit(1);
 }
 
-const model = arg("model", "dreamina-seedance-2-5-cheap");
+const model = arg("model", "seedance-2-5");
 const resolution = arg("resolution", "720p");
 const ratio = arg("ratio", "16:9");
 const duration = Number(arg("duration", "5"));
@@ -35,30 +38,59 @@ const prompt = arg(
 );
 const outFile = arg("out", `${model.replace(/[^a-z0-9_-]/gi, "_")}.mp4`);
 
-const createRes = await fetch(`${BASE_URL}/v1/videos`, {
+const useNativeRecommended = /^seedance-2-[05]/.test(model);
+const submitUrl = useNativeRecommended
+  ? `${BASE_URL}/v1/videos/generations`
+  : `${BASE_URL}/v1/videos`;
+const body = useNativeRecommended
+  ? {
+      model,
+      content: [{ type: "text", text: prompt }],
+      resolution,
+      ratio,
+      duration,
+      generate_audio: true,
+    }
+  : {
+      model,
+      prompt,
+      resolution,
+      ratio,
+      duration,
+      generate_audio: true,
+    };
+
+const createRes = await fetch(submitUrl, {
   method: "POST",
   headers: {
     Authorization: `Bearer ${API_KEY}`,
     "Content-Type": "application/json",
     "Idempotency-Key": crypto.randomUUID(),
   },
-  body: JSON.stringify({ model, prompt, resolution, ratio, duration, generate_audio: true }),
+  body: JSON.stringify(body),
 });
 
 const created = await createRes.json();
 if (!createRes.ok) {
   throw new Error(`Submission failed (${createRes.status}): ${JSON.stringify(created)}`);
 }
-console.log(`Submitted task ${created.id} (${model}, ${resolution}, ${duration}s)`);
+
+const taskId = useNativeRecommended ? created.task_id : created.id;
+const pollUrl = useNativeRecommended
+  ? `${BASE_URL}/v1/tasks/${taskId}`
+  : `${BASE_URL}/v1/videos/${taskId}`;
+const doneStatus = useNativeRecommended ? "succeeded" : "completed";
+
+console.log(`Submitted task ${taskId} via ${submitUrl} (${model}, ${resolution}, ${duration}s)`);
 
 for (let i = 0; i < 120; i++) {
   await new Promise((r) => setTimeout(r, 5000));
-  const pollRes = await fetch(`${BASE_URL}/v1/tasks/${created.id}`, {
+  const pollRes = await fetch(pollUrl, {
     headers: { Authorization: `Bearer ${API_KEY}` },
   });
   const task = await pollRes.json();
   console.log(`  status=${task.status} progress=${task.progress ?? ""}`);
-  if (task.status === "succeeded") {
+  if (task.status === doneStatus) {
     const videoUrl = task.video_url || task.output?.video_url;
     console.log(`Ready: ${videoUrl}`);
     const bin = await fetch(videoUrl).then((r) => r.arrayBuffer());
@@ -71,4 +103,4 @@ for (let i = 0; i < 120; i++) {
   }
 }
 
-throw new Error(`Timed out waiting for task ${created.id}`);
+throw new Error(`Timed out waiting for task ${taskId}`);

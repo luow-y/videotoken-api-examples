@@ -6,11 +6,41 @@ set -euo pipefail
 BASE_URL="${VIDEOTOKEN_BASE_URL:-https://video-token.cc}"
 
 # 1. Fetch live published USD rates (no authentication required)
-curl -s "${BASE_URL}/api/pricing" | head -c 500
-echo ""
+curl -s "${BASE_URL}/api/pricing" | jq '.data[] | {id: .model_name, category: .category, prices: [.prices[] | select(.currency=="USD") | {spec: .spec_key, rate: .rate, meter: .meter}]}' | head -n 40
 
-# 2. Generate a 5s 720p clip with Seedance 2.5 Value ($0.0818/s -> ~$0.41)
 : "${VIDEOTOKEN_API_KEY:?Set VIDEOTOKEN_API_KEY first (https://video-token.cc/keys)}"
+
+# 2. Official Recommended Seedance 2.5 (480p-4K, R2 CDN, Draft Mode) — 5s 720p ($0.1023/s -> ~$0.51)
+# Returns HTTP 202 {"task_id": "...", "status": "pending"} -> Poll GET /v1/tasks/{task_id} (status: succeeded)
+curl -s -X POST "${BASE_URL}/v1/videos/generations" \
+  -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -d '{
+    "model": "seedance-2-5",
+    "content": [
+      {
+        "type": "text",
+        "text": "Slow 85mm macro dolly push-in on a faceted luxury perfume bottle resting on wet black basalt, warm golden caustic reflections, commercial lighting"
+      }
+    ],
+    "resolution": "720p",
+    "ratio": "16:9",
+    "duration": 5,
+    "generate_audio": true
+  }'
+
+# 3. Seedance 2.5 Draft Mode (Stage 1: 480p draft at $0.0677/s; Stage 2: promote draft_task to 1080p/4k)
+# curl -s -X POST "${BASE_URL}/v1/videos/generations" \
+#   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" \
+#   -d '{"model":"seedance-2-5","draft":true,"resolution":"480p","ratio":"16:9","duration":5,"content":[{"type":"text","text":"Aerial drone shot over a minimalist concrete cliffside villa at golden hour"}]}'
+# Promote winning draft:
+# curl -s -X POST "${BASE_URL}/v1/videos/generations" \
+#   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" \
+#   -d '{"model":"seedance-2-5","resolution":"4k","content":[{"type":"draft_task","draft_task":{"id":"WINNING_DRAFT_TASK_ID"}}]}'
+
+# 4. Value Seedance 2.5 (480p/720p only, direct upstream URL) — 5s 720p ($0.0818/s -> ~$0.41)
+# Returns HTTP 200 {"id": "...", "status": "queued"} -> Poll GET /v1/videos/{id} (status: completed)
 curl -s -X POST "${BASE_URL}/v1/videos" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
   -H "Content-Type: application/json" \
@@ -24,7 +54,8 @@ curl -s -X POST "${BASE_URL}/v1/videos" \
     "generate_audio": true
   }'
 
-# 3. Generate a 5s 720p vertical clip with Alibaba Wan 3.0 ($0.0409/s -> ~$0.20)
+# 5. Alibaba Wan 3.0 (480p-1080p, R2 CDN, 2-30s or -1 auto) — 5s 720p ($0.0409/s -> ~$0.20)
+# Standard contract: POST /v1/videos -> Poll GET /v1/videos/{id} (status: completed)
 curl -s -X POST "${BASE_URL}/v1/videos" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
   -H "Content-Type: application/json" \
@@ -38,5 +69,7 @@ curl -s -X POST "${BASE_URL}/v1/videos" \
     "generate_audio": true
   }'
 
-# 4. Poll task status & retrieve Cloudflare R2 MP4 URL
-# curl -s "${BASE_URL}/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
+# 6. Poll endpoints (match your submission protocol):
+#   Native Recommended (/v1/videos/generations): curl -s "${BASE_URL}/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
+#   Standard (/v1/videos):                       curl -s "${BASE_URL}/v1/videos/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
+#   DashScope Native (Wan 3.0):                  curl -s "${BASE_URL}/api/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"

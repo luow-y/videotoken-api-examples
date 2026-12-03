@@ -67,17 +67,21 @@ def main() -> None:
             rates.append(item)
         print(f"{m.get('model_name', ''):<38} {m.get('category', ''):<8} {' · '.join(rates[:4])}")
 
-    s720 = find_rate(models, "dreamina-seedance-2-5-cheap", "720p")
+    s_rec_720 = find_rate(models, "seedance-2-5", "720p")
+    s_val_720 = find_rate(models, "dreamina-seedance-2-5-cheap", "720p")
     w720 = find_rate(models, "wan3.0-video", "720p")
     total_sec = args.clips * args.duration
 
     print(f"\nEstimated cost for {args.clips:,} x {args.duration}s 720p clips ({total_sec:,} seconds):")
-    if s720 is not None:
-        print(f"  Seedance 2.5 Value (dreamina-seedance-2-5-cheap): ${s720:.4f}/s -> ${s720 * total_sec:,.2f}/mo")
-        print(f"    vs BytePlus Official (~$0.23/s):                $0.2300/s -> ${0.23 * total_sec:,.2f}/mo")
+    if s_rec_720 is not None:
+        print(f"  Seedance 2.5 Official Recommended (seedance-2-5, R2 CDN): ${s_rec_720:.4f}/s -> ${s_rec_720 * total_sec:,.2f}/mo")
+    if s_val_720 is not None:
+        print(f"  Seedance 2.5 Value (dreamina-seedance-2-5-cheap):         ${s_val_720:.4f}/s -> ${s_val_720 * total_sec:,.2f}/mo")
+    if s_rec_720 is not None or s_val_720 is not None:
+        print(f"    vs BytePlus Official (~$0.23/s):                        $0.2300/s -> ${0.23 * total_sec:,.2f}/mo")
     if w720 is not None:
-        print(f"  Alibaba Wan 3.0 (wan3.0-video):                   ${w720:.4f}/s -> ${w720 * total_sec:,.2f}/mo")
-        print(f"    vs Alibaba Cloud Official ($0.0909/s):          $0.0909/s -> ${0.0909 * total_sec:,.2f}/mo")
+        print(f"  Alibaba Wan 3.0 (wan3.0-video, R2 CDN):                   ${w720:.4f}/s -> ${w720 * total_sec:,.2f}/mo")
+        print(f"    vs Alibaba Cloud Official ($0.0909/s):                  $0.0909/s -> ${0.0909 * total_sec:,.2f}/mo")
 
 
 if __name__ == "__main__":
