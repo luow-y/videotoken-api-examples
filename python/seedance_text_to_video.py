@@ -2,9 +2,9 @@
 """Generate an AI video with ByteDance Seedance 2.5 via VideoToken REST API.
 
 Supports both per-second Seedance 2.5 tiers with their exact protocols:
-  - Official Recommended (`seedance-2-5`, 480p-4K, R2 CDN, Draft Mode):
+  - Official Recommended (`seedance-2-5`, `seedance-2-5-flash`, 480p-4K, R2 CDN, Draft Mode, ~52%-56% off BytePlus):
       POST /v1/videos/generations -> GET /v1/tasks/{task_id} (status: succeeded)
-  - Value (`dreamina-seedance-2-5-cheap`, 480p/720p, direct upstream URL):
+  - Value (`dreamina-seedance-2-5-cheap`, `dreamina-seedance-2-5-flash-cheap`, 480p/720p, R2 CDN, ~65%-68% off BytePlus):
       POST /v1/videos             -> GET /v1/videos/{id}     (status: completed)
 
 Docs: https://video-token.cc/blog/seedance-2-5-api-python-tutorial

@@ -39,7 +39,7 @@ curl -s -X POST "${BASE_URL}/v1/videos/generations" \
 #   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" \
 #   -d '{"model":"seedance-2-5","resolution":"4k","content":[{"type":"draft_task","draft_task":{"id":"WINNING_DRAFT_TASK_ID"}}]}'
 
-# 4. Value Seedance 2.5 (480p/720p only, direct upstream URL) — 5s 720p ($0.0818/s -> ~$0.41)
+# 4. Value Seedance 2.5 (480p/720p, R2 CDN, ~65% off BytePlus) — 5s 720p ($0.0818/s -> ~$0.41)
 # Returns HTTP 200 {"id": "...", "status": "queued"} -> Poll GET /v1/videos/{id} (status: completed)
 curl -s -X POST "${BASE_URL}/v1/videos" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
@@ -54,7 +54,7 @@ curl -s -X POST "${BASE_URL}/v1/videos" \
     "generate_audio": true
   }'
 
-# 5. Alibaba Wan 3.0 (480p-1080p, R2 CDN, 2-30s or -1 auto) — 5s 720p ($0.0409/s -> ~$0.20)
+# 5. Discounted Alibaba Wan 3.0 (59% OFF Alibaba Cloud Intl, 480p-1080p, R2 CDN, 2-30s or -1 auto) — 5s 720p ($0.041/s -> ~$0.21)
 # Standard contract: POST /v1/videos -> Poll GET /v1/videos/{id} (status: completed)
 curl -s -X POST "${BASE_URL}/v1/videos" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \

@@ -72,22 +72,33 @@ def main() -> None:
     s_val_720 = find_rate(models, "dreamina-seedance-2-5-cheap", "720p")
     sf_val_720 = find_rate(models, "dreamina-seedance-2-5-flash-cheap", "720p")
     w720 = find_rate(models, "wan3.0-video", "720p")
+    wp720 = find_rate(models, "wan3.0-video-prime", "720p")
     total_sec = args.clips * args.duration
 
     print(f"\nEstimated cost for {args.clips:,} x {args.duration}s 720p clips ({total_sec:,} seconds):")
     if s_rec_720 is not None:
-        print(f"  Seedance 2.5 Official Rec (seedance-2-5, R2 CDN):               ${s_rec_720:.4f}/s -> ${s_rec_720 * total_sec:,.2f}/mo")
+        pct = round((1 - s_rec_720 / 0.231) * 100)
+        print(f"  Seedance 2.5 Official Rec (seedance-2-5, R2 CDN):               ${s_rec_720:.4f}/s (~{pct}% OFF) -> ${s_rec_720 * total_sec:,.2f}/mo")
     if sf_rec_720 is not None:
-        print(f"  Seedance 2.5 Flash Rec (seedance-2-5-flash, R2 CDN):            ${sf_rec_720:.4f}/s -> ${sf_rec_720 * total_sec:,.2f}/mo")
+        pct = round((1 - sf_rec_720 / 0.151) * 100)
+        print(f"  Seedance 2.5 Flash Rec (seedance-2-5-flash, R2 CDN):            ${sf_rec_720:.4f}/s (~{pct}% OFF) -> ${sf_rec_720 * total_sec:,.2f}/mo")
     if s_val_720 is not None:
-        print(f"  Seedance 2.5 Value (dreamina-seedance-2-5-cheap):               ${s_val_720:.4f}/s -> ${s_val_720 * total_sec:,.2f}/mo")
+        pct = round((1 - s_val_720 / 0.231) * 100)
+        print(f"  Seedance 2.5 Value (dreamina-seedance-2-5-cheap, R2 CDN):       ${s_val_720:.4f}/s (~{pct}% OFF) -> ${s_val_720 * total_sec:,.2f}/mo")
     if sf_val_720 is not None:
-        print(f"  Seedance 2.5 Flash Value (dreamina-seedance-2-5-flash-cheap):   ${sf_val_720:.4f}/s -> ${sf_val_720 * total_sec:,.2f}/mo")
+        pct = round((1 - sf_val_720 / 0.151) * 100)
+        print(f"  Seedance 2.5 Flash Value (dreamina-seedance-2-5-flash-cheap):   ${sf_val_720:.4f}/s (~{pct}% OFF) -> ${sf_val_720 * total_sec:,.2f}/mo")
     if s_rec_720 is not None or s_val_720 is not None:
-        print(f"    vs BytePlus Official (~$0.23/s):                              $0.2300/s -> ${0.23 * total_sec:,.2f}/mo")
+        print(f"    vs BytePlus ModelArk Intl Official (~$0.231/s):               $0.2310/s           -> ${0.231 * total_sec:,.2f}/mo")
+        print(f"    Official Ark Token lines (doubao-seedance-2-5-*):             28% OFF BytePlus Intl USD list")
     if w720 is not None:
-        print(f"  Alibaba Wan 3.0 (wan3.0-video, R2 CDN):                         ${w720:.4f}/s -> ${w720 * total_sec:,.2f}/mo")
-        print(f"    vs Alibaba Cloud Official ($0.0909/s):                        $0.0909/s -> ${0.0909 * total_sec:,.2f}/mo")
+        pct = round((1 - w720 / 0.10) * 100)
+        print(f"  Alibaba Wan 3.0 (wan3.0-video, R2 CDN):                         ${w720:.4f}/s ({pct}% OFF)  -> ${w720 * total_sec:,.2f}/mo")
+        print(f"    vs Alibaba Cloud International List ($0.1000/s):              $0.1000/s           -> ${0.10 * total_sec:,.2f}/mo")
+    if wp720 is not None:
+        pct = round((1 - wp720 / 0.14) * 100)
+        print(f"  Alibaba Wan 3.0 Prime (wan3.0-video-prime, R2 CDN):             ${wp720:.4f}/s ({pct}% OFF)  -> ${wp720 * total_sec:,.2f}/mo")
+        print(f"    vs Alibaba Cloud International Prime ($0.1400/s):             $0.1400/s           -> ${0.14 * total_sec:,.2f}/mo")
 
 
 if __name__ == "__main__":
