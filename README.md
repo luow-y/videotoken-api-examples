@@ -148,6 +148,7 @@ node node/generate_video.mjs --model wan3.0-video --resolution 720p --duration 5
 - **Enterprise & Custom Volume Discounts:** https://video-token.cc/enterprise
 - **About VideoToken:** https://video-token.cc/about
 - **Curated Prompt Library (1-click Studio + cURL):** https://video-token.cc/prompts
+- **Seedance 2.5 Video Edit & Extend API Guide:** https://video-token.cc/blog/seedance-2-5-video-editing-and-extension-api-guide
 - **Engineering Tutorials & Benchmarks:** https://video-token.cc/blog
 - **API Documentation:** https://video-token.cc/docs
 - **Machine-Readable Docs for AI Agents:** https://video-token.cc/llms.txt · https://video-token.cc/llms-full.txt
