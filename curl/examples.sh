@@ -30,17 +30,30 @@ curl -s -X POST "${BASE_URL}/v1/videos/generations" \
     "generate_audio": true
   }'
 
-# 3. Seedance 2.5 Draft Mode (Stage 1: 480p draft at $0.0538/s; Stage 2: promote draft_task to 1080p/4k)
+# 3. Seedance 2.5 Video Editing & Video Extension (omni_reference_task_type: "edit" | "extend")
+# Video Edit (Recommended seedance-2-5, 50% OFF with-reference-video tier, R2 CDN):
+# curl -s -X POST "${BASE_URL}/v1/videos/generations" \
+#   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" \
+#   -d '{"model":"seedance-2-5","resolution":"720p","ratio":"9:16","duration":5,"omni_reference_task_type":"edit","content":[{"type":"text","text":"Edit @视频1: change the jacket to a deep crimson wool coat, warm sunset lighting, keep camera motion unchanged"},{"type":"video_url","role":"reference_video","video_url":{"url":"https://cdn.example.com/source.mp4"}}]}'
+# Video Extend (continue forward from the last frame of @视频1):
+# curl -s -X POST "${BASE_URL}/v1/videos/generations" \
+#   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" \
+#   -d '{"model":"seedance-2-5","resolution":"720p","ratio":"9:16","duration":4,"omni_reference_task_type":"extend","content":[{"type":"text","text":"Extend @视频1 forward: continue smoothly from its last frame as the camera slowly pulls back"},{"type":"video_url","role":"reference_video","video_url":{"url":"https://cdn.example.com/source.mp4"}}]}'
+
+# 4. Seedance 2.5 Draft Mode (Stage 1: 480p draft — text or first_frame; Stage 2: promote draft_task)
+# On seedance-2-5 (R2 CDN): promote to 1080p or 4k (omit ratio/duration/generate_audio)
 # curl -s -X POST "${BASE_URL}/v1/videos/generations" \
 #   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" \
 #   -d '{"model":"seedance-2-5","draft":true,"resolution":"480p","ratio":"16:9","duration":5,"content":[{"type":"text","text":"Aerial drone shot over a minimalist concrete cliffside villa at golden hour"}]}'
-# Promote winning draft:
+# Promote winning draft to 4K:
 # curl -s -X POST "${BASE_URL}/v1/videos/generations" \
 #   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" \
 #   -d '{"model":"seedance-2-5","resolution":"4k","content":[{"type":"draft_task","draft_task":{"id":"WINNING_DRAFT_TASK_ID"}}]}'
+# On Official Ark v3 (doubao-seedance-2-5-260628): supports 720p, 1080p, or 4k promotion via POST /api/v3/contents/generations/tasks.
 
-# 4. Official Ark v3 Token Seedance 2.5 (28% OFF BytePlus Intl list: $7.704/$4.608 per 1M tokens)
-# Drop-in Volcengine Ark v3 schema -> Poll GET /api/v3/contents/generations/tasks/{id} (status: succeeded)
+# 5. Official Ark v3 Token Seedance 2.5 (28% OFF BytePlus Intl list: $7.704/$4.608 per 1M tokens)
+# Drop-in Volcengine Ark v3 schema -> Poll GET /api/v3/contents/generations/tasks/{id} (status: succeeded, ~24h Volcengine TOS URL)
+# Also supports ratio: "adaptive", duration: -1, omni_reference_task_type: "edit"|"extend", and asset:// from POST /v1/assets.
 curl -s -X POST "${BASE_URL}/api/v3/contents/generations/tasks" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
   -H "Content-Type: application/json" \
