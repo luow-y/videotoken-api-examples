@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an AI video with Alibaba Wan 3.0 via VideoToken (from $0.0205/s).
+"""Generate an AI video with Alibaba Wan 3.0 via VideoToken (55% OFF official, from $0.0225/s).
 
 Supports both Wan 3.0 protocols (both deliver final MP4s via Cloudflare R2 CDN):
   - Standard (default): POST /v1/videos -> GET /v1/videos/{id} (status: completed)

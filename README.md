@@ -2,8 +2,8 @@
 
 > **VideoToken** ([video-token.cc](https://video-token.cc)) is a discounted, self-serve AI video generation API gateway and browser-based [Online Studio](https://video-token.cc/studio) — a drop-in **BytePlus ModelArk & Alibaba Cloud DashScope alternative** with instant API keys (no enterprise approval gate), covering **17 published video models** at verified public discounts off international official USD list prices (live catalog synced via `GET /api/pricing`):
 >
-> - **Alibaba Wan 3.0 (`wan3.0-video`)**: **59% OFF** Alibaba Cloud International (`$0.0205 / $0.041 / $0.082/s` vs `$0.05 / $0.10 / $0.20/s`, Cloudflare R2 CDN)
-> - **Alibaba Wan 3.0 Prime (`wan3.0-video-prime`)**: **41% OFF** Alibaba Cloud International (`$0.0401 / $0.0826 / $0.1652/s` vs `$0.068 / $0.14 / $0.28/s`, Cloudflare R2 CDN)
+> - **Alibaba Wan 3.0 (`wan3.0-video`)**: **55% OFF** Alibaba Cloud International (`$0.0225 / $0.045 / $0.09/s` vs `$0.05 / $0.10 / $0.20/s`, Cloudflare R2 CDN)
+> - **Alibaba Wan 3.0 Prime (`wan3.0-video-prime`)**: **45% OFF** Alibaba Cloud International (`$0.0374 / $0.077 / $0.154/s` vs `$0.068 / $0.14 / $0.28/s`, Cloudflare R2 CDN)
 > - **ByteDance Seedance 2.5 / 2.5 Flash / 2.0 Official Token (`doubao-seedance-*`)**: **28% OFF** BytePlus ModelArk International list (`$7.704 / $4.608` per 1M tokens for 2.5; `$5.04 / $3.096` for 2.5 Flash) · **27% OFF** Dreamina Official (`dreamina-seedance-*`)
 > - **ByteDance Seedance 2.5 / 2.5 Flash Per-Second Recommended (`seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0*`)**: **50% OFF** BytePlus official USD across both standard and reference-video tiers (up to **75% OFF** fal.ai), **Cloudflare R2 CDN** delivery, **480p → 1080p/4K Draft Mode**, **100% automatic refunds** on failed jobs
 > - **Custom Volume / Enterprise Discounts**: High-volume teams can unlock deeper custom per-account discounts stacked on official international USD list rates via `support@video-token.cc` ([Enterprise](https://video-token.cc/enterprise))
@@ -42,17 +42,17 @@ VideoToken anchors official lines directly to **Alibaba Cloud International (Sin
 
 Full interactive calculator & discount breakdown: [Discounted Seedance 2.5 & 2.5 Flash API Pricing](https://video-token.cc/compare/seedance-api-pricing) · [BytePlus ModelArk Migration Guide](BYTEPLUS-ALTERNATIVE.md)
 
-### Alibaba Wan 3.0 (`wan3.0-video` · 59% OFF & `wan3.0-video-prime` · 41% OFF)
+### Alibaba Wan 3.0 (`wan3.0-video` · 55% OFF & `wan3.0-video-prime` · 45% OFF)
 
 | Provider / Model | Discount vs Official | 480p / sec | 720p / sec | 1080p / sec | 5s 720p Clip | 1,000 × 5s 720p / mo | Delivery & Capabilities |
 | --- | :---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **VideoToken Wan 3.0** (`wan3.0-video`) | **59% OFF** | **$0.0205** | **$0.041** | **$0.082** | **$0.21** ($0.205) | **~$205** | **Cloudflare R2 CDN**, 2–30s or `-1` auto, combined `usage.duration` on ref video |
-| **VideoToken Wan 3.0 Prime** (`wan3.0-video-prime`) | **41% OFF** | **$0.0401** | **$0.0826** | **$0.1652** | **$0.41** | **~$413** | **Cloudflare R2 CDN**, higher-priority Prime Wan 3.0 channel |
+| **VideoToken Wan 3.0** (`wan3.0-video`) | **55% OFF** | **$0.0225** | **$0.045** | **$0.09** | **$0.23** ($0.225) | **~$225** | **Cloudflare R2 CDN**, 2–30s or `-1` auto, combined `usage.duration` on ref video |
+| **VideoToken Wan 3.0 Prime** (`wan3.0-video-prime`) | **45% OFF** | **$0.0374** | **$0.077** | **$0.154** | **$0.39** ($0.385) | **~$385** | **Cloudflare R2 CDN**, higher-priority Prime Wan 3.0 channel |
 | Alibaba Cloud International — Standard (list) | List | $0.05 | $0.10 | $0.20 | $0.50 | $500 | Direct international cloud account |
 | Alibaba Cloud International — Prime (list) | List | $0.068 | $0.14 | $0.28 | $0.70 | $700 | Direct international cloud account |
 | Replicate / fal.ai (reference) | — | $0.05 | $0.10 | $0.15–$0.20 | $0.50 | $500 | General marketplace |
 
-Full interactive calculator: [Discounted Alibaba Wan 3.0 API Pricing (59% OFF)](https://video-token.cc/compare/wan-3-api-pricing)
+Full interactive calculator: [Discounted Alibaba Wan 3.0 API Pricing (55% OFF)](https://video-token.cc/compare/wan-3-api-pricing)
 
 ---
 
@@ -78,7 +78,7 @@ Every script in this repository matches the exact live protocol contracts docume
 | [`python/fetch_live_pricing.py`](python/fetch_live_pricing.py) | Query `GET /api/pricing` (no API key needed) and dynamically print every currently published model, live discounted USD rates, and monthly cost estimates |
 | [`python/seedance_text_to_video.py`](python/seedance_text_to_video.py) | Submit `seedance-2-5` / `seedance-2-5-flash` / `seedance-2-0*` via `POST /v1/videos/generations` → `GET /v1/tasks/{task_id}` (or Official Ark token tiers `doubao-seedance-*` / `dreamina-seedance-*` via `POST /api/v3/contents/generations/tasks`) with `Idempotency-Key` |
 | [`python/seedance_draft_to_4k.py`](python/seedance_draft_to_4k.py) | Two-stage **Draft Mode** on `seedance-2-5` (`POST /v1/videos/generations`): iterate at 480p (`$0.0538/s`) and deterministically promote the winning `draft_task` to 1080p (`$0.2843/s`) or 4K (`$0.4569/s`) |
-| [`python/wan3_video_generation.py`](python/wan3_video_generation.py) | Call discounted Alibaba Wan 3.0 (`wan3.0-video` 59% OFF, `wan3.0-video-prime` 41% OFF) via Standard `POST /v1/videos` or `--native` DashScope `POST /api/v1/services/aigc/video-generation/video-synthesis` |
+| [`python/wan3_video_generation.py`](python/wan3_video_generation.py) | Call discounted Alibaba Wan 3.0 (`wan3.0-video` 55% OFF, `wan3.0-video-prime` 45% OFF) via Standard `POST /v1/videos` or `--native` DashScope `POST /api/v1/services/aigc/video-generation/video-synthesis` |
 | [`node/generate_video.mjs`](node/generate_video.mjs) | Zero-dependency Node.js 20+ script with protocol-aware routing for `seedance-2-5`, `seedance-2-5-flash`, `doubao-seedance-2-5-260628`, and `wan3.0-video` |
 | [`curl/examples.sh`](curl/examples.sh) | Copy-ready cURL cookbook for live discounted pricing, `seedance-2-5`, Draft Mode 480p → 4K, Official Ark v3 `doubao-seedance-2-5-260628` (28% OFF), and Wan 3.0 (Standard + DashScope native) |
 
@@ -109,7 +109,7 @@ python3 python/seedance_text_to_video.py --model seedance-2-5-flash --resolution
 # Official Ark Token Seedance 2.5 (28% OFF BytePlus Intl list, drop-in Ark v3 schema)
 python3 python/seedance_text_to_video.py --model doubao-seedance-2-5-260628 --resolution 720p --duration 5
 
-# Discounted Alibaba Wan 3.0 (59% OFF Alibaba Cloud Intl, R2 CDN, $0.041/s 720p)
+# Discounted Alibaba Wan 3.0 (55% OFF Alibaba Cloud Intl, R2 CDN, $0.045/s 720p)
 python3 python/wan3_video_generation.py --model wan3.0-video --resolution 720p --duration 5
 ```
 
@@ -126,7 +126,7 @@ node node/generate_video.mjs --model wan3.0-video --resolution 720p --duration 5
 
 ## Why Developers Use VideoToken
 
-- **Verified Public Discounts Off International Official List Prices:** **59% OFF** Alibaba Wan 3.0 (`wan3.0-video`), **41% OFF** Wan 3.0 Prime (`wan3.0-video-prime`), **50% OFF** per-second Recommended Seedance lines (`seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0*` across both standard and reference-video tiers), **28% OFF** BytePlus ModelArk official token lines (`doubao-seedance-2-5-260628`, `doubao-seedance-2-5-flash-261115`), and **27% OFF** Dreamina Official — plus custom enterprise/volume per-account discounts (`support@video-token.cc`).
+- **Verified Public Discounts Off International Official List Prices:** **55% OFF** Alibaba Wan 3.0 (`wan3.0-video`), **45% OFF** Wan 3.0 Prime (`wan3.0-video-prime`), **50% OFF** per-second Recommended Seedance lines (`seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0*` across both standard and reference-video tiers), **28% OFF** BytePlus ModelArk official token lines (`doubao-seedance-2-5-260628`, `doubao-seedance-2-5-flash-261115`), and **27% OFF** Dreamina Official — plus custom enterprise/volume per-account discounts (`support@video-token.cc`).
 - **Cloudflare R2 CDN Across Per-Second Seedance & Wan 3.0:** Official Recommended Seedance (`seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0*`) and Alibaba Wan 3.0 (`wan3.0-video`, `wan3.0-video-prime`) mirror final MP4s to global Cloudflare R2 edge storage.
 - **Seedance 2.5 Draft Mode (480p → 1080p/4K):** On `seedance-2-5`, iterate 5 takes at 480p (`$0.0538/s` ≈ `$0.27` per 5s draft) and promote only the winning `draft_task` to 1080p (`$0.2843/s`) or 4K (`$0.4569/s`) instead of burning full 4K compute on rejected takes.
 - **Idempotency & 100% Auto-Refund:** Send `Idempotency-Key` (UUID v4) on every submission to prevent duplicate charges on retries. Failed, cancelled, or timed-out tasks automatically refund 100% of reserved funds.
@@ -139,12 +139,12 @@ node node/generate_video.mjs --model wan3.0-video --resolution 720p --duration 5
 
 - **Live Discounted Models & Pricing:** https://video-token.cc/models
 - **Seedance 2.5 Discount Comparison:** https://video-token.cc/compare/seedance-api-pricing
-- **Alibaba Wan 3.0 Discount Comparison (59% OFF):** https://video-token.cc/compare/wan-3-api-pricing
+- **Alibaba Wan 3.0 Discount Comparison (55% OFF):** https://video-token.cc/compare/wan-3-api-pricing
 - **Seedance 2.5 Model Page (`seedance-2-5`):** https://video-token.cc/models/seedance-2-5
 - **Seedance 2.5 Official Token Page (`doubao-seedance-2-5-260628`, 28% OFF):** https://video-token.cc/models/doubao-seedance-2-5-260628
 - **Seedance 2.5 Flash Model Page (`seedance-2-5-flash`):** https://video-token.cc/models/seedance-2-5-flash
-- **Alibaba Wan 3.0 Model Page (`wan3.0-video`, 59% OFF):** https://video-token.cc/models/wan3.0-video
-- **Alibaba Wan 3.0 Prime Page (`wan3.0-video-prime`, 41% OFF):** https://video-token.cc/models/wan3.0-video-prime
+- **Alibaba Wan 3.0 Model Page (`wan3.0-video`, 55% OFF):** https://video-token.cc/models/wan3.0-video
+- **Alibaba Wan 3.0 Prime Page (`wan3.0-video-prime`, 45% OFF):** https://video-token.cc/models/wan3.0-video-prime
 - **Enterprise & Custom Volume Discounts:** https://video-token.cc/enterprise
 - **About VideoToken:** https://video-token.cc/about
 - **Curated Prompt Library (1-click Studio + cURL):** https://video-token.cc/prompts

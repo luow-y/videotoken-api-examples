@@ -59,7 +59,7 @@ curl -s -X POST "${BASE_URL}/api/v3/contents/generations/tasks" \
     "generate_audio": true
   }'
 
-# 5. Discounted Alibaba Wan 3.0 (59% OFF Alibaba Cloud Intl, 480p-1080p, R2 CDN, 2-30s or -1 auto) — 5s 720p ($0.041/s -> ~$0.21)
+# 5. Discounted Alibaba Wan 3.0 (55% OFF Alibaba Cloud Intl, 480p-1080p, R2 CDN, 2-30s or -1 auto) — 5s 720p ($0.045/s -> ~$0.23)
 # Standard contract: POST /v1/videos -> Poll GET /v1/videos/{id} (status: completed)
 curl -s -X POST "${BASE_URL}/v1/videos" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
