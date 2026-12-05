@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency Node.js 20+ example for VideoToken AI Video API.
- * Automatically picks the matching protocol for Official Recommended Seedance 2.5
- * (`POST /v1/videos/generations` -> `GET /v1/tasks/{task_id}`) vs Value Seedance &
- * Alibaba Wan 3.0 (`POST /v1/videos` -> `GET /v1/videos/{id}`).
+ * Automatically picks the matching protocol for Official Recommended Seedance
+ * (`POST /v1/videos/generations` -> `GET /v1/tasks/{task_id}`), Official Ark v3
+ * token models (`POST /api/v3/contents/generations/tasks`), and Alibaba Wan 3.0
+ * (`POST /v1/videos` -> `GET /v1/videos/{id}`).
  *
  * Usage:
  *   export VIDEOTOKEN_API_KEY="vt_live_..."
  *   node node/generate_video.mjs --model seedance-2-5 --resolution 720p --duration 5
- *   node node/generate_video.mjs --model dreamina-seedance-2-5-cheap --resolution 720p --duration 5
+ *   node node/generate_video.mjs --model seedance-2-5-flash --resolution 720p --duration 5
+ *   node node/generate_video.mjs --model doubao-seedance-2-5-260628 --resolution 720p --duration 5
  *   node node/generate_video.mjs --model wan3.0-video --resolution 720p --duration 5
  */
 
@@ -39,26 +41,32 @@ const prompt = arg(
 const outFile = arg("out", `${model.replace(/[^a-z0-9_-]/gi, "_")}.mp4`);
 
 const useNativeRecommended = /^seedance-2-[05]/.test(model);
+const useArkV3 = /^(doubao|dreamina)-seedance-/.test(model);
+
 const submitUrl = useNativeRecommended
   ? `${BASE_URL}/v1/videos/generations`
-  : `${BASE_URL}/v1/videos`;
-const body = useNativeRecommended
-  ? {
-      model,
-      content: [{ type: "text", text: prompt }],
-      resolution,
-      ratio,
-      duration,
-      generate_audio: true,
-    }
-  : {
-      model,
-      prompt,
-      resolution,
-      ratio,
-      duration,
-      generate_audio: true,
-    };
+  : useArkV3
+    ? `${BASE_URL}/api/v3/contents/generations/tasks`
+    : `${BASE_URL}/v1/videos`;
+
+const body =
+  useNativeRecommended || useArkV3
+    ? {
+        model,
+        content: [{ type: "text", text: prompt }],
+        resolution,
+        ratio,
+        duration,
+        generate_audio: true,
+      }
+    : {
+        model,
+        prompt,
+        resolution,
+        ratio,
+        duration,
+        generate_audio: true,
+      };
 
 const createRes = await fetch(submitUrl, {
   method: "POST",
@@ -78,8 +86,10 @@ if (!createRes.ok) {
 const taskId = useNativeRecommended ? created.task_id : created.id;
 const pollUrl = useNativeRecommended
   ? `${BASE_URL}/v1/tasks/${taskId}`
-  : `${BASE_URL}/v1/videos/${taskId}`;
-const doneStatus = useNativeRecommended ? "succeeded" : "completed";
+  : useArkV3
+    ? `${BASE_URL}/api/v3/contents/generations/tasks/${taskId}`
+    : `${BASE_URL}/v1/videos/${taskId}`;
+const doneStatus = useNativeRecommended || useArkV3 ? "succeeded" : "completed";
 
 console.log(`Submitted task ${taskId} via ${submitUrl} (${model}, ${resolution}, ${duration}s)`);
 
@@ -91,7 +101,7 @@ for (let i = 0; i < 120; i++) {
   const task = await pollRes.json();
   console.log(`  status=${task.status} progress=${task.progress ?? ""}`);
   if (task.status === doneStatus) {
-    const videoUrl = task.video_url || task.output?.video_url;
+    const videoUrl = task.video_url || task.content?.video_url || task.output?.video_url;
     console.log(`Ready: ${videoUrl}`);
     const bin = await fetch(videoUrl).then((r) => r.arrayBuffer());
     await fs.writeFile(outFile, Buffer.from(bin));

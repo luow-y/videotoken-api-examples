@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Fetch live published USD rates from VideoToken (no API key required).
 
+Dynamically reflects whichever models are currently published on https://video-token.cc/api/pricing.
+
 Usage:
     python3 python/fetch_live_pricing.py
     python3 python/fetch_live_pricing.py --clips 1000 --duration 5
@@ -67,38 +69,30 @@ def main() -> None:
             rates.append(item)
         print(f"{m.get('model_name', ''):<38} {m.get('category', ''):<8} {' · '.join(rates[:4])}")
 
-    s_rec_720 = find_rate(models, "seedance-2-5", "720p")
-    sf_rec_720 = find_rate(models, "seedance-2-5-flash", "720p")
-    s_val_720 = find_rate(models, "dreamina-seedance-2-5-cheap", "720p")
-    sf_val_720 = find_rate(models, "dreamina-seedance-2-5-flash-cheap", "720p")
-    w720 = find_rate(models, "wan3.0-video", "720p")
-    wp720 = find_rate(models, "wan3.0-video-prime", "720p")
     total_sec = args.clips * args.duration
-
     print(f"\nEstimated cost for {args.clips:,} x {args.duration}s 720p clips ({total_sec:,} seconds):")
-    if s_rec_720 is not None:
-        pct = round((1 - s_rec_720 / 0.231) * 100)
-        print(f"  Seedance 2.5 Official Rec (seedance-2-5, R2 CDN):               ${s_rec_720:.4f}/s (~{pct}% OFF) -> ${s_rec_720 * total_sec:,.2f}/mo")
-    if sf_rec_720 is not None:
-        pct = round((1 - sf_rec_720 / 0.151) * 100)
-        print(f"  Seedance 2.5 Flash Rec (seedance-2-5-flash, R2 CDN):            ${sf_rec_720:.4f}/s (~{pct}% OFF) -> ${sf_rec_720 * total_sec:,.2f}/mo")
-    if s_val_720 is not None:
-        pct = round((1 - s_val_720 / 0.231) * 100)
-        print(f"  Seedance 2.5 Value (dreamina-seedance-2-5-cheap, R2 CDN):       ${s_val_720:.4f}/s (~{pct}% OFF) -> ${s_val_720 * total_sec:,.2f}/mo")
-    if sf_val_720 is not None:
-        pct = round((1 - sf_val_720 / 0.151) * 100)
-        print(f"  Seedance 2.5 Flash Value (dreamina-seedance-2-5-flash-cheap):   ${sf_val_720:.4f}/s (~{pct}% OFF) -> ${sf_val_720 * total_sec:,.2f}/mo")
-    if s_rec_720 is not None or s_val_720 is not None:
-        print(f"    vs BytePlus ModelArk Intl Official (~$0.231/s):               $0.2310/s           -> ${0.231 * total_sec:,.2f}/mo")
-        print(f"    Official Ark Token lines (doubao-seedance-2-5-*):             28% OFF BytePlus Intl USD list")
-    if w720 is not None:
-        pct = round((1 - w720 / 0.10) * 100)
-        print(f"  Alibaba Wan 3.0 (wan3.0-video, R2 CDN):                         ${w720:.4f}/s ({pct}% OFF)  -> ${w720 * total_sec:,.2f}/mo")
-        print(f"    vs Alibaba Cloud International List ($0.1000/s):              $0.1000/s           -> ${0.10 * total_sec:,.2f}/mo")
-    if wp720 is not None:
-        pct = round((1 - wp720 / 0.14) * 100)
-        print(f"  Alibaba Wan 3.0 Prime (wan3.0-video-prime, R2 CDN):             ${wp720:.4f}/s ({pct}% OFF)  -> ${wp720 * total_sec:,.2f}/mo")
-        print(f"    vs Alibaba Cloud International Prime ($0.1400/s):             $0.1400/s           -> ${0.14 * total_sec:,.2f}/mo")
+
+    # Dynamically summarize every published per-second 720p model against official USD reference rates
+    benchmarks = [
+        ("seedance-2-5", "Seedance 2.5 Official Rec (R2 CDN)", 0.231, "BytePlus Intl"),
+        ("seedance-2-5-flash", "Seedance 2.5 Flash Rec (R2 CDN)", 0.151, "BytePlus Flash Intl"),
+        ("seedance-2-0", "Seedance 2.0 Official Rec (R2 CDN)", 0.140, "BytePlus Intl"),
+        ("wan3.0-video", "Alibaba Wan 3.0 (R2 CDN)", 0.100, "Alibaba Cloud Intl"),
+        ("wan3.0-video-prime", "Alibaba Wan 3.0 Prime (R2 CDN)", 0.140, "Alibaba Cloud Prime"),
+    ]
+    shown_seedance = False
+    for model_id, label, ref_rate, ref_name in benchmarks:
+        rate = find_rate(models, model_id, "720p")
+        if rate is None:
+            continue
+        pct = round((1 - rate / ref_rate) * 100)
+        print(f"  {label:<40} ({model_id:<18}) ${rate:.4f}/s (~{pct}% OFF {ref_name}) -> ${rate * total_sec:,.2f}/mo")
+        if model_id.startswith("seedance-2-5"):
+            shown_seedance = True
+
+    if shown_seedance:
+        print(f"    vs BytePlus ModelArk Intl Official (~$0.231/s):                     $0.2310/s -> ${0.231 * total_sec:,.2f}/mo")
+        print(f"    Official Ark Token lines (doubao-seedance-2-5-*):                   28% OFF BytePlus Intl USD list")
 
 
 if __name__ == "__main__":

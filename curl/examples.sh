@@ -10,7 +10,7 @@ curl -s "${BASE_URL}/api/pricing" | jq '.data[] | {id: .model_name, category: .c
 
 : "${VIDEOTOKEN_API_KEY:?Set VIDEOTOKEN_API_KEY first (https://video-token.cc/keys)}"
 
-# 2. Official Recommended Seedance 2.5 (480p-4K, R2 CDN, Draft Mode) — 5s 720p ($0.1023/s -> ~$0.51)
+# 2. Official Recommended Seedance 2.5 (480p-4K, R2 CDN, Draft Mode, ~56% off BytePlus) — 5s 720p ($0.1023/s -> ~$0.51)
 # Returns HTTP 202 {"task_id": "...", "status": "pending"} -> Poll GET /v1/tasks/{task_id} (status: succeeded)
 curl -s -X POST "${BASE_URL}/v1/videos/generations" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
@@ -39,15 +39,20 @@ curl -s -X POST "${BASE_URL}/v1/videos/generations" \
 #   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" \
 #   -d '{"model":"seedance-2-5","resolution":"4k","content":[{"type":"draft_task","draft_task":{"id":"WINNING_DRAFT_TASK_ID"}}]}'
 
-# 4. Value Seedance 2.5 (480p/720p, R2 CDN, ~65% off BytePlus) — 5s 720p ($0.0818/s -> ~$0.41)
-# Returns HTTP 200 {"id": "...", "status": "queued"} -> Poll GET /v1/videos/{id} (status: completed)
-curl -s -X POST "${BASE_URL}/v1/videos" \
+# 4. Official Ark v3 Token Seedance 2.5 (28% OFF BytePlus Intl list: $7.704/$4.608 per 1M tokens)
+# Drop-in Volcengine Ark v3 schema -> Poll GET /api/v3/contents/generations/tasks/{id} (status: succeeded)
+curl -s -X POST "${BASE_URL}/api/v3/contents/generations/tasks" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
   -d '{
-    "model": "dreamina-seedance-2-5-cheap",
-    "prompt": "Slow 85mm macro dolly push-in on a faceted luxury perfume bottle resting on wet black basalt, warm golden caustic reflections, commercial lighting",
+    "model": "doubao-seedance-2-5-260628",
+    "content": [
+      {
+        "type": "text",
+        "text": "Slow 85mm macro dolly push-in on a faceted luxury perfume bottle resting on wet black basalt, warm golden caustic reflections, commercial lighting"
+      }
+    ],
     "resolution": "720p",
     "ratio": "16:9",
     "duration": 5,
@@ -70,6 +75,7 @@ curl -s -X POST "${BASE_URL}/v1/videos" \
   }'
 
 # 6. Poll endpoints (match your submission protocol):
-#   Native Recommended (/v1/videos/generations): curl -s "${BASE_URL}/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
-#   Standard (/v1/videos):                       curl -s "${BASE_URL}/v1/videos/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
-#   DashScope Native (Wan 3.0):                  curl -s "${BASE_URL}/api/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
+#   Native Recommended (/v1/videos/generations):            curl -s "${BASE_URL}/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
+#   Official Ark v3 (/api/v3/contents/generations/tasks):   curl -s "${BASE_URL}/api/v3/contents/generations/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
+#   Standard (/v1/videos):                                  curl -s "${BASE_URL}/v1/videos/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
+#   DashScope Native (Wan 3.0):                             curl -s "${BASE_URL}/api/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
