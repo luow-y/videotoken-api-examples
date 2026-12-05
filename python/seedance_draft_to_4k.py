@@ -3,9 +3,9 @@
 
 Uses Official Recommended `seedance-2-5` on `POST /v1/videos/generations` (the per-second
 Seedance 2.5 tier supporting Draft Mode, 480p-4K output, and Cloudflare R2 CDN delivery):
-  - Stage 1: Render fast 480p drafts at $0.0677/s (~$0.34 per 5s clip).
-  - Stage 2: Deterministically promote the winning `draft_task` ID to 1080p ($0.2273/s)
-             or 4K ($0.5455/s) without re-rolling camera motion or subject framing.
+  - Stage 1: Render fast 480p drafts at $0.0538/s (50% OFF official, ~$0.27 per 5s clip).
+  - Stage 2: Deterministically promote the winning `draft_task` ID to 1080p ($0.2843/s)
+             or 4K ($0.4569/s) without re-rolling camera motion or subject framing.
 
 Full guide: https://video-token.cc/blog/seedance-2-5-draft-mode-480p-to-4k-workflow
 """

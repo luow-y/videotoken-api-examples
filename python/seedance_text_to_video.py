@@ -2,7 +2,7 @@
 """Generate an AI video with ByteDance Seedance 2.5 via VideoToken REST API.
 
 Supports both Official Recommended per-second lines and Official Ark v3 token lines:
-  - Official Recommended (`seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0*`, 480p-4K, R2 CDN, Draft Mode, ~52%-60% off BytePlus):
+  - Official Recommended (`seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0*`, 480p-4K, R2 CDN, Draft Mode, 50% OFF BytePlus):
       POST /v1/videos/generations            -> GET /v1/tasks/{task_id}                      (status: succeeded)
   - Official Ark Token (`doubao-seedance-*`, `dreamina-seedance-*`, 28% / 27% OFF BytePlus Intl list):
       POST /api/v3/contents/generations/tasks -> GET /api/v3/contents/generations/tasks/{id} (status: succeeded)
@@ -127,7 +127,7 @@ def main() -> None:
     parser.add_argument(
         "--model",
         default="seedance-2-5",
-        help="seedance-2-5 (Official Rec, R2 CDN, 480p-4K), seedance-2-5-flash (~52% off), or doubao-seedance-2-5-260628 (28% off Ark v3 tokens)",
+        help="seedance-2-5 (Official Rec, 50% OFF, R2 CDN, 480p-4K), seedance-2-5-flash (50% OFF), or doubao-seedance-2-5-260628 (28% OFF Ark v3 tokens)",
     )
     parser.add_argument("--resolution", default="720p", choices=["480p", "720p", "1080p", "4k"])
     parser.add_argument("--ratio", default="16:9", help="Explicit ratio (e.g. 16:9, 9:16, 1:1)")

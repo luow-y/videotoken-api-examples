@@ -62,6 +62,8 @@ def main() -> None:
             r = round(float(p["rate"]), 4)
             unit = p.get("meter", "")
             spec = p.get("spec_key", "default")
+            if p.get("input_mode") == "with_video":
+                spec = f"{spec}(ref)"
             item = f"{spec}: ${r:g}/{unit}"
             if item in seen:
                 continue
@@ -74,9 +76,9 @@ def main() -> None:
 
     # Dynamically summarize every published per-second 720p model against official USD reference rates
     benchmarks = [
-        ("seedance-2-5", "Seedance 2.5 Official Rec (R2 CDN)", 0.231, "BytePlus Intl"),
-        ("seedance-2-5-flash", "Seedance 2.5 Flash Rec (R2 CDN)", 0.151, "BytePlus Flash Intl"),
-        ("seedance-2-0", "Seedance 2.0 Official Rec (R2 CDN)", 0.140, "BytePlus Intl"),
+        ("seedance-2-5", "Seedance 2.5 Official Rec (R2 CDN)", 0.2311, "BytePlus Intl"),
+        ("seedance-2-5-flash", "Seedance 2.5 Flash Rec (R2 CDN)", 0.1512, "BytePlus Flash Intl"),
+        ("seedance-2-0", "Seedance 2.0 Official Rec (R2 CDN)", 0.1512, "BytePlus Intl"),
         ("wan3.0-video", "Alibaba Wan 3.0 (R2 CDN)", 0.100, "Alibaba Cloud Intl"),
         ("wan3.0-video-prime", "Alibaba Wan 3.0 Prime (R2 CDN)", 0.140, "Alibaba Cloud Prime"),
     ]
@@ -86,12 +88,12 @@ def main() -> None:
         if rate is None:
             continue
         pct = round((1 - rate / ref_rate) * 100)
-        print(f"  {label:<40} ({model_id:<18}) ${rate:.4f}/s (~{pct}% OFF {ref_name}) -> ${rate * total_sec:,.2f}/mo")
+        print(f"  {label:<40} ({model_id:<18}) ${rate:.4f}/s ({pct}% OFF {ref_name}) -> ${rate * total_sec:,.2f}/mo")
         if model_id.startswith("seedance-2-5"):
             shown_seedance = True
 
     if shown_seedance:
-        print(f"    vs BytePlus ModelArk Intl Official (~$0.231/s):                     $0.2310/s -> ${0.231 * total_sec:,.2f}/mo")
+        print(f"    vs BytePlus ModelArk Intl Official ($0.2311/s):                     $0.2311/s -> ${0.2311 * total_sec:,.2f}/mo")
         print(f"    Official Ark Token lines (doubao-seedance-2-5-*):                   28% OFF BytePlus Intl USD list")
 
 

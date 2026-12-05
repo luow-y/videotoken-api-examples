@@ -10,7 +10,7 @@ curl -s "${BASE_URL}/api/pricing" | jq '.data[] | {id: .model_name, category: .c
 
 : "${VIDEOTOKEN_API_KEY:?Set VIDEOTOKEN_API_KEY first (https://video-token.cc/keys)}"
 
-# 2. Official Recommended Seedance 2.5 (480p-4K, R2 CDN, Draft Mode, ~56% off BytePlus) — 5s 720p ($0.1023/s -> ~$0.51)
+# 2. Official Recommended Seedance 2.5 (480p-4K, R2 CDN, Draft Mode, 50% OFF BytePlus) — 5s 720p ($0.1156/s -> ~$0.58)
 # Returns HTTP 202 {"task_id": "...", "status": "pending"} -> Poll GET /v1/tasks/{task_id} (status: succeeded)
 curl -s -X POST "${BASE_URL}/v1/videos/generations" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
@@ -30,7 +30,7 @@ curl -s -X POST "${BASE_URL}/v1/videos/generations" \
     "generate_audio": true
   }'
 
-# 3. Seedance 2.5 Draft Mode (Stage 1: 480p draft at $0.0677/s; Stage 2: promote draft_task to 1080p/4k)
+# 3. Seedance 2.5 Draft Mode (Stage 1: 480p draft at $0.0538/s; Stage 2: promote draft_task to 1080p/4k)
 # curl -s -X POST "${BASE_URL}/v1/videos/generations" \
 #   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" \
 #   -d '{"model":"seedance-2-5","draft":true,"resolution":"480p","ratio":"16:9","duration":5,"content":[{"type":"text","text":"Aerial drone shot over a minimalist concrete cliffside villa at golden hour"}]}'
