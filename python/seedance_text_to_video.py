@@ -4,7 +4,7 @@
 Supports both Official Recommended per-second lines and Official Ark v3 token lines:
   - Official Recommended (`seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0*`, 480p-4K, R2 CDN, Draft Mode, 50% OFF BytePlus):
       POST /v1/videos/generations            -> GET /v1/tasks/{task_id}                      (status: succeeded)
-  - Official Ark Token (`doubao-seedance-*`, `dreamina-seedance-*`, 28% / 27% OFF BytePlus Intl list):
+  - Official Ark Token (`doubao-seedance-*`, 28% OFF BytePlus Intl list):
       POST /api/v3/contents/generations/tasks -> GET /api/v3/contents/generations/tasks/{id} (status: succeeded)
 
 Docs: https://video-token.cc/blog/seedance-2-5-api-python-tutorial

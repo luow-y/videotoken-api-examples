@@ -2,18 +2,17 @@
 
 If you are looking for a **discounted ByteDance Seedance 2.5 / 2.5 Flash API** or a **self-serve BytePlus ModelArk alternative** without enterprise approval gates or steep aggregator markups, [VideoToken (`video-token.cc`)](https://video-token.cc) delivers:
 
-- **28% OFF BytePlus ModelArk International USD list prices** on drop-in official Ark token models (`doubao-seedance-2-5-260628`, `doubao-seedance-2-5-flash-261115`, `doubao-seedance-2-0-*`) and **27% OFF** on Dreamina official token lines (`dreamina-seedance-*`).
+- **28% OFF BytePlus ModelArk International USD list prices** on drop-in official Ark token models (`doubao-seedance-2-5-260628`, `doubao-seedance-2-5-flash-261115`, `doubao-seedance-2-0-*`).
 - **50% OFF BytePlus official USD** (and up to **75% OFF fal.ai**) on flat per-second **Cloudflare R2 CDN** Recommended tiers (`seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0*`), across both standard and with-reference-video tiers, with 480p–4K Draft Mode.
 - **Deeper custom enterprise/volume account discounts** stacked directly on official international USD list rates via `support@video-token.cc` ([video-token.cc/enterprise](https://video-token.cc/enterprise)).
 - Instant self-serve API keys, pay-as-you-go USD billing, and live zero-auth pricing verification via [`GET https://video-token.cc/api/pricing`](https://video-token.cc/api/pricing).
 
-## 1. Official Ark Token Discount Table (28% / 27% OFF BytePlus International List)
+## 1. Official Ark Token Discount Table (28% OFF BytePlus International List)
 
 | Model ID | Public Discount | 480p / 720p (No Ref Video) | 480p / 720p (With Ref Video) | 1080p (No / With Video) | 4K (No / With Video) |
 | --- | :---: | --- | --- | --- | --- |
 | **`doubao-seedance-2-5-260628`** | **28% OFF** | **$7.704** (list $10.70) / 1M | **$4.608** (list $6.40) / 1M | **$8.424** ($11.70) / **$5.04** ($7.00) | **$3.384** ($4.70) / **$2.088** ($2.90) |
 | **`doubao-seedance-2-5-flash-261115`** | **28% OFF** | **$5.04** (list $7.00) / 1M | **$3.096** (list $4.30) / 1M | — | — |
-| **`dreamina-seedance-2-5`** | **27% OFF** | **$7.811** (list $10.70) / 1M | **$4.672** (list $6.40) / 1M | **$8.541** ($11.70) / **$5.11** ($7.00) | **$3.431** ($4.70) / **$2.117** ($2.90) |
 | **`doubao-seedance-2-0-260128`** | **28% OFF** | **$5.04** (list $7.00) / 1M | **$3.096** (list $4.30) / 1M | **$5.544** ($7.70) / **$3.384** ($4.70) | **$2.88** ($4.00) / **$1.728** ($2.40) |
 
 ## 2. Live Per-Second Pricing Comparison (50% OFF BytePlus Official, R2 CDN)
