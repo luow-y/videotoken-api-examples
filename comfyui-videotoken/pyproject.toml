@@ -1,0 +1,16 @@
+[project]
+name = "comfyui-videotoken"
+description = "ComfyUI custom nodes for VideoToken AI Video API — ByteDance Seedance 2.5 / Flash (50% OFF official from $1, 480p-4K Draft Mode, Edit & Extend) and Alibaba Wan 3.0 / Prime (55% / 45% OFF official from $1)."
+version = "1.0.0"
+license = { text = "MIT" }
+dependencies = []
+
+[project.urls]
+Homepage = "https://video-token.cc"
+Repository = "https://github.com/luow-y/videotoken-api-examples"
+Documentation = "https://video-token.cc/blog/videotoken-mcp-server-comfyui-openclaw-ai-video-agents"
+
+[tool.comfy]
+PublisherId = "videotoken"
+DisplayName = "ComfyUI-VideoToken (Seedance 2.5 & Wan 3.0 API)"
+Icon = "https://video-token.cc/brand/videotoken-v1/logo-mark.svg"

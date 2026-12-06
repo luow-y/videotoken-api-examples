@@ -1,0 +1,45 @@
+{
+  "name": "videotoken-mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for VideoToken AI Video Generation API — ByteDance Seedance 2.5 (50% OFF official from $1, 480p-4K Draft Mode, Video Edit & Extend) & Alibaba Wan 3.0 (55% OFF official from $1).",
+  "type": "module",
+  "main": "./index.mjs",
+  "bin": {
+    "videotoken-mcp-server": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md",
+    "smithery.yaml"
+  ],
+  "scripts": {
+    "start": "node ./index.mjs",
+    "test": "node ./test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-video",
+    "seedance",
+    "seedance-2-5",
+    "wan-3-0",
+    "alibaba-wan",
+    "video-generation",
+    "videotoken",
+    "claude",
+    "cursor",
+    "openclaw"
+  ],
+  "author": "VideoToken (https://video-token.cc)",
+  "license": "MIT",
+  "homepage": "https://video-token.cc/blog/videotoken-mcp-server-comfyui-openclaw-ai-video-agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luow-y/videotoken-api-examples.git",
+    "directory": "mcp-server"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

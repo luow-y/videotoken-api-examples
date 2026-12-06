@@ -1,0 +1,21 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      videotokenApiKey:
+        type: string
+        description: Pay-as-you-go VideoToken API key from https://video-token.cc/keys (zero minimum from $1; optional for live pricing and cost estimation tools)
+      videotokenBaseUrl:
+        type: string
+        default: https://video-token.cc
+        description: Optional VideoToken gateway base URL override
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['index.mjs'],
+      env: {
+        ...(config.videotokenApiKey ? { VIDEOTOKEN_API_KEY: config.videotokenApiKey } : {}),
+        ...(config.videotokenBaseUrl ? { VIDEOTOKEN_BASE_URL: config.videotokenBaseUrl } : {}),
+      }
+    })
