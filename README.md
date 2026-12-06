@@ -1,4 +1,4 @@
-# VideoToken API Examples — Discounted Seedance 2.5, 2.5 Flash & Alibaba Wan 3.0 API (Python, Node.js, cURL)
+# VideoToken API Examples — Discounted Seedance 2.5, 2.5 Flash & Alibaba Wan 3.0 API (Python, Node.js, cURL, n8n)
 
 > **VideoToken** ([video-token.cc](https://video-token.cc)) is a discounted, self-serve AI video generation API gateway and browser-based [Online Studio](https://video-token.cc/studio) — a drop-in **BytePlus ModelArk & Alibaba Cloud DashScope alternative** with instant API keys (no enterprise approval gate), covering **12 published video models** at verified public discounts off international official USD list prices (live catalog synced via `GET /api/pricing`):
 >
@@ -81,6 +81,8 @@ Every script in this repository matches the exact live protocol contracts docume
 | [`python/wan3_video_generation.py`](python/wan3_video_generation.py) | Call discounted Alibaba Wan 3.0 (`wan3.0-video` 55% OFF, `wan3.0-video-prime` 45% OFF) via Standard `POST /v1/videos` or `--native` DashScope `POST /api/v1/services/aigc/video-generation/video-synthesis` |
 | [`node/generate_video.mjs`](node/generate_video.mjs) | Zero-dependency Node.js 20+ script with protocol-aware routing for `seedance-2-5`, `seedance-2-5-flash`, `doubao-seedance-2-5-260628`, and `wan3.0-video` |
 | [`curl/examples.sh`](curl/examples.sh) | Copy-ready cURL cookbook for live discounted pricing, `seedance-2-5`, Draft Mode 480p → 4K, Official Ark v3 `doubao-seedance-2-5-260628` (28% OFF), and Wan 3.0 (Standard + DashScope native) |
+| [`n8n/seedance-2-5-video-automation.json`](n8n/seedance-2-5-video-automation.json) | Import-ready **n8n workflow JSON** for Seedance 2.5 / 2.5 Flash (50% OFF from `$1`, Draft Mode, `first_frame_url`, `Idempotency-Key`, async Wait+Poll loop) |
+| [`n8n/wan-3-0-batch-shorts-automation.json`](n8n/wan-3-0-batch-shorts-automation.json) | Import-ready **n8n workflow JSON** for Alibaba Wan 3.0 faceless Shorts / TikTok factories (55% OFF from `$1`, ~`$0.23`/5s 720p clip, async Wait+Poll loop) |
 
 ---
 
@@ -148,6 +150,7 @@ node node/generate_video.mjs --model wan3.0-video --resolution 720p --duration 5
 - **Enterprise & Custom Volume Discounts:** https://video-token.cc/enterprise
 - **About VideoToken:** https://video-token.cc/about
 - **Curated Prompt Library (1-click Studio + cURL):** https://video-token.cc/prompts
+- **Automate Seedance 2.5 & Wan 3.0 in n8n (Free JSON Templates):** https://video-token.cc/blog/n8n-seedance-2-5-wan-3-0-video-automation
 - **Seedance 2.5 Video Edit & Extend API Guide:** https://video-token.cc/blog/seedance-2-5-video-editing-and-extension-api-guide
 - **Engineering Tutorials & Benchmarks:** https://video-token.cc/blog
 - **API Documentation:** https://video-token.cc/docs

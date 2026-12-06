@@ -1,0 +1,486 @@
+{
+  "name": "VideoToken — Seedance 2.5 AI Video Automation (50% OFF Official List)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## VideoToken × n8n: Seedance 2.5 Video Generator (50% OFF)\n\nGenerate 480p–4K vertical or landscape AI videos with synchronized audio via **VideoToken** (`video-token.cc`) at **50% OFF BytePlus official USD list** from **$1** (zero monthly minimum, no enterprise approval).\n\n### Live Per-Second Rates (Zero Minimum)\n- **`seedance-2-5`**: `$0.0538/s` (480p) · `$0.1156/s` (720p) · `$0.2843/s` (1080p) · `$0.4569/s` (4K)\n- **`seedance-2-5-flash`**: `$0.0352/s` (480p) · `$0.0756/s` (720p)\n\n### 30-Second Setup\n1. Create a pay-as-you-go API key at **https://video-token.cc/keys**\n2. Open the **Config** node and paste your `vt_live_...` key into `api_key` (or switch the HTTP Request nodes to n8n Header Auth credentials).\n3. Click **Test workflow** (or POST JSON to the Webhook URL).\n\n### Optional Power Features\n- **480p Draft Mode**: set `resolution = 480p` and `draft = true` (`$0.0538/s`) to test concepts cheaply before promoting to 1080p/4K.\n- **Image-to-Video**: pass a public HTTPS `first_frame_url` in Config.\n- **100% Auto-Refund**: failed or moderated tasks automatically refund reserved USD balance.\n\nGuide: https://video-token.cc/blog/n8n-seedance-2-5-wan-3-0-video-automation",
+        "height": 470,
+        "width": 440,
+        "color": 5
+      },
+      "id": "vt-note-overview",
+      "name": "Sticky Note — Overview & Pricing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "vt-manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "videotoken-seedance-2-5",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "vt-webhook-trigger",
+      "name": "Webhook Trigger (Optional)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        140
+      ],
+      "webhookId": "videotoken-seedance-2-5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-api-key",
+              "name": "api_key",
+              "value": "YOUR_VIDEOTOKEN_API_KEY",
+              "type": "string"
+            },
+            {
+              "id": "cfg-model",
+              "name": "model",
+              "value": "={{ $json.body?.model || 'seedance-2-5' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-resolution",
+              "name": "resolution",
+              "value": "={{ $json.body?.resolution || '720p' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-ratio",
+              "name": "ratio",
+              "value": "={{ $json.body?.ratio || '9:16' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-duration",
+              "name": "duration",
+              "value": "={{ Number($json.body?.duration || 5) }}",
+              "type": "number"
+            },
+            {
+              "id": "cfg-audio",
+              "name": "generate_audio",
+              "value": "={{ $json.body?.generate_audio !== undefined ? Boolean($json.body.generate_audio) : true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "cfg-draft",
+              "name": "draft",
+              "value": "={{ Boolean($json.body?.draft || false) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "cfg-first-frame",
+              "name": "first_frame_url",
+              "value": "={{ $json.body?.first_frame_url || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-prompt",
+              "name": "prompt",
+              "value": "={{ $json.body?.prompt || 'Cinematic vertical 9:16 commercial shot of an iced matcha latte poured into a ribbed crystal glass on warm travertine stone, golden morning sunlight casting crisp shadows, smooth slow dolly push-in, photorealistic macro detail. Audio: crisp ice clink and gentle pour.' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-idem",
+              "name": "idempotency_key",
+              "value": "={{ 'n8n-sd25-' + $execution.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "vt-config",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://video-token.cc/v1/videos/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.api_key }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model, resolution: $json.resolution, ratio: $json.ratio, duration: Number($json.duration), generate_audio: Boolean($json.generate_audio), ...($json.draft ? { draft: true } : {}), content: [ { type: 'text', text: $json.prompt }, ...($json.first_frame_url ? [{ type: 'image_url', role: 'first_frame', image_url: { url: $json.first_frame_url } }] : []) ] }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "vt-submit-task",
+      "name": "Submit Seedance 2.5 Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "id": "vt-wait",
+      "name": "Wait 10s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1000,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://video-token.cc/v1/tasks/{{ $('Submit Seedance 2.5 Task').item.json.task_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Config').item.json.api_key }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "vt-poll-task",
+      "name": "Poll Task Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1220,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-succeeded",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "succeeded",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Succeeded"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-failed",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "^(failed|cancelled|expired)$",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Failed"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "vt-check-status",
+      "name": "Check Status",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1460,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-task-id",
+              "name": "task_id",
+              "value": "={{ $json.task_id || $('Submit Seedance 2.5 Task').item.json.task_id }}",
+              "type": "string"
+            },
+            {
+              "id": "out-status",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "out-video-url",
+              "name": "video_url",
+              "value": "={{ $json.video_url }}",
+              "type": "string"
+            },
+            {
+              "id": "out-model",
+              "name": "model",
+              "value": "={{ $('Config').item.json.model }}",
+              "type": "string"
+            },
+            {
+              "id": "out-resolution",
+              "name": "resolution",
+              "value": "={{ $('Config').item.json.resolution }}",
+              "type": "string"
+            },
+            {
+              "id": "out-duration",
+              "name": "duration",
+              "value": "={{ $('Config').item.json.duration }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "vt-format-output",
+      "name": "Format Video Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1740,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "err-task-id",
+              "name": "task_id",
+              "value": "={{ $json.task_id || $('Submit Seedance 2.5 Task').item.json.task_id }}",
+              "type": "string"
+            },
+            {
+              "id": "err-status",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "err-message",
+              "name": "error",
+              "value": "={{ $json.error || 'Task failed — 100% auto-refunded to VideoToken USD balance' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "vt-handle-failure",
+      "name": "Handle Failure (100% Auto-Refunded)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1740,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Next Step: Auto-Publish or Stitch\nConnect **Format Video Output** (`video_url`) directly to:\n- **YouTube / TikTok / Blotato** upload node\n- **Telegram / Slack** approval message\n- **Google Sheets / Airtable** status update\n- **FFmpeg / Creatomate / Shotstack** caption & B-roll assembly",
+        "height": 200,
+        "width": 320,
+        "color": 4
+      },
+      "id": "vt-note-next",
+      "name": "Sticky Note — Publish Output",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1700,
+        -340
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Trigger (Optional)": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Submit Seedance 2.5 Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit Seedance 2.5 Task": {
+      "main": [
+        [
+          {
+            "node": "Wait 10s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 10s": {
+      "main": [
+        [
+          {
+            "node": "Poll Task Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Task Status": {
+      "main": [
+        [
+          {
+            "node": "Check Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Status": {
+      "main": [
+        [
+          {
+            "node": "Format Video Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Failure (100% Auto-Refunded)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 10s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "VideoToken"
+    },
+    {
+      "name": "Seedance 2.5"
+    },
+    {
+      "name": "AI Video"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "name": "VideoToken — Alibaba Wan 3.0 Faceless Shorts Automation (55% OFF Official List)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## VideoToken × n8n: Alibaba Wan 3.0 Shorts Factory (55% OFF)\n\nGenerate 2–30s AI videos with native synchronized audio via **VideoToken** (`video-token.cc`) at **55% OFF Alibaba Cloud International list** starting from **$1** (zero monthly minimum, no enterprise contract).\n\n### Live Per-Second Rates (Zero Minimum)\n- **`wan3.0-video` (55% OFF)**: `$0.0225/s` (480p) · `$0.045/s` (720p, ~$0.23/5s) · `$0.09/s` (1080p)\n- **`wan3.0-video-prime` (45% OFF)**: `$0.0374/s` (480p) · `$0.077/s` (720p) · `$0.154/s` (1080p)\n\n### 30-Second Setup\n1. Create a pay-as-you-go API key at **https://video-token.cc/keys**\n2. Open **Config** and replace `YOUR_VIDEOTOKEN_API_KEY` with your `vt_live_...` key.\n3. Click **Test workflow** or connect Google Sheets / Airtable / Webhook to batch-generate vertical Shorts & TikToks.\n\n### Built-In Reliability\n- Sends `Idempotency-Key` automatically to prevent duplicate charges.\n- Supports `duration: 2–30` or `-1` (auto duration settled on actual seconds).\n- 100% automatic USD refund on any failed or moderated generation.\n\nGuide: https://video-token.cc/blog/n8n-seedance-2-5-wan-3-0-video-automation",
+        "height": 470,
+        "width": 440,
+        "color": 6
+      },
+      "id": "vt-wan-note-overview",
+      "name": "Sticky Note — Wan 3.0 Pricing & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "vt-wan-manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "videotoken-wan-3-0",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "vt-wan-webhook-trigger",
+      "name": "Webhook Trigger (Optional)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        140
+      ],
+      "webhookId": "videotoken-wan-3-0"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "wan-cfg-api-key",
+              "name": "api_key",
+              "value": "YOUR_VIDEOTOKEN_API_KEY",
+              "type": "string"
+            },
+            {
+              "id": "wan-cfg-model",
+              "name": "model",
+              "value": "={{ $json.body?.model || 'wan3.0-video' }}",
+              "type": "string"
+            },
+            {
+              "id": "wan-cfg-resolution",
+              "name": "resolution",
+              "value": "={{ $json.body?.resolution || '720p' }}",
+              "type": "string"
+            },
+            {
+              "id": "wan-cfg-ratio",
+              "name": "ratio",
+              "value": "={{ $json.body?.ratio || '9:16' }}",
+              "type": "string"
+            },
+            {
+              "id": "wan-cfg-duration",
+              "name": "duration",
+              "value": "={{ Number($json.body?.duration || 5) }}",
+              "type": "number"
+            },
+            {
+              "id": "wan-cfg-audio",
+              "name": "generate_audio",
+              "value": "={{ $json.body?.generate_audio !== undefined ? Boolean($json.body.generate_audio) : true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "wan-cfg-prompt",
+              "name": "prompt",
+              "value": "={{ $json.body?.prompt || 'Vertical 9:16 atmospheric street food documentary shot in a rainy Tokyo alley at night, steam rising from a glowing ramen stall, neon reflections shimmering on wet asphalt, gentle handheld camera glide, rich 35mm film color grade. Audio: soft rain, sizzling wok, muted city ambience.' }}",
+              "type": "string"
+            },
+            {
+              "id": "wan-cfg-idem",
+              "name": "idempotency_key",
+              "value": "={{ 'n8n-wan3-' + $execution.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "vt-wan-config",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://video-token.cc/v1/videos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.api_key }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model, prompt: $json.prompt, resolution: $json.resolution, ratio: $json.ratio, duration: Number($json.duration), generate_audio: Boolean($json.generate_audio) }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "vt-wan-submit",
+      "name": "Submit Wan 3.0 Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "id": "vt-wan-wait",
+      "name": "Wait 10s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1000,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://video-token.cc/v1/videos/{{ $('Submit Wan 3.0 Task').item.json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Config').item.json.api_key }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "vt-wan-poll",
+      "name": "Poll Wan 3.0 Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1220,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "wan-cond-completed",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "completed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Completed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "wan-cond-failed",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "^(failed|cancelled|expired)$",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Failed"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "vt-wan-check",
+      "name": "Check Status",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1460,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "wan-out-id",
+              "name": "task_id",
+              "value": "={{ $json.id || $('Submit Wan 3.0 Task').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "wan-out-status",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "wan-out-url",
+              "name": "video_url",
+              "value": "={{ $json.video_url }}",
+              "type": "string"
+            },
+            {
+              "id": "wan-out-duration",
+              "name": "billed_duration_sec",
+              "value": "={{ $json.usage?.duration || $('Config').item.json.duration }}",
+              "type": "number"
+            },
+            {
+              "id": "wan-out-model",
+              "name": "model",
+              "value": "={{ $('Config').item.json.model }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "vt-wan-output",
+      "name": "Format Video Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1740,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "wan-err-id",
+              "name": "task_id",
+              "value": "={{ $json.id || $('Submit Wan 3.0 Task').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "wan-err-status",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "wan-err-msg",
+              "name": "error",
+              "value": "={{ $json.error || 'Task failed — 100% auto-refunded to VideoToken USD balance' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "vt-wan-fail",
+      "name": "Handle Failure (100% Auto-Refunded)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1740,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Batch Faceless Shorts Tip\nSwap **Manual Trigger** for **Google Sheets (Get Rows)** + **Loop Over Items** to generate 20–50 vertical Shorts overnight at ~$0.23 per 5s 720p clip (`wan3.0-video`), then pipe `video_url` straight into **YouTube / Blotato / TikTok / Telegram**.",
+        "height": 200,
+        "width": 320,
+        "color": 4
+      },
+      "id": "vt-wan-note-next",
+      "name": "Sticky Note — Batch Shorts Tip",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1700,
+        -340
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Trigger (Optional)": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Submit Wan 3.0 Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit Wan 3.0 Task": {
+      "main": [
+        [
+          {
+            "node": "Wait 10s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 10s": {
+      "main": [
+        [
+          {
+            "node": "Poll Wan 3.0 Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Wan 3.0 Status": {
+      "main": [
+        [
+          {
+            "node": "Check Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Status": {
+      "main": [
+        [
+          {
+            "node": "Format Video Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Failure (100% Auto-Refunded)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 10s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "VideoToken"
+    },
+    {
+      "name": "Wan 3.0"
+    },
+    {
+      "name": "Faceless Shorts"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
