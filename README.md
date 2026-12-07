@@ -1,4 +1,4 @@
-# VideoToken API Examples — Discounted Seedance 2.5, 2.5 Flash & Alibaba Wan 3.0 API (Python, Node.js, cURL, n8n, MCP, OpenClaw, ComfyUI)
+# VideoToken API Examples — Discounted Seedance 2.5, 2.5 Flash & Alibaba Wan 3.0 API (Python SDK, Node.js, cURL, n8n, MCP, OpenClaw, ComfyUI)
 
 > **VideoToken** ([video-token.cc](https://video-token.cc)) is a discounted, self-serve AI video generation API gateway and browser-based [Online Studio](https://video-token.cc/studio) — a drop-in **BytePlus ModelArk & Alibaba Cloud DashScope alternative** with **full discounts starting from `$1` (zero monthly minimum, no contract)** and **unlimited concurrency** across **12 published video models** (live catalog synced via `GET /api/pricing`):
 >
@@ -39,7 +39,7 @@ VideoToken anchors official lines directly to **Alibaba Cloud International (Sin
 | **`doubao-seedance-2-5-flash-261115`** | **28% OFF** | **$5.04** (list $7.00) / 1M | **$3.096** (list $4.30) / 1M | — | — |
 | **`doubao-seedance-2-0-260128`** | **28% OFF** | **$5.04** (list $7.00) / 1M | **$3.096** (list $4.30) / 1M | **$5.544** ($7.70) / **$3.384** ($4.70) | **$2.88** ($4.00) / **$1.728** ($2.40) |
 
-Full interactive calculator & discount breakdown: [Discounted Seedance 2.5 & 2.5 Flash API Pricing](https://video-token.cc/compare/seedance-api-pricing) · [BytePlus ModelArk Migration Guide](BYTEPLUS-ALTERNATIVE.md)
+Full interactive calculators & provider comparisons: [2026 7-Model AI Video API Pricing](https://video-token.cc/compare/ai-video-api-pricing-2026) · [Seedance 2.5 Discounts](https://video-token.cc/compare/seedance-api-pricing) · [BytePlus ModelArk Alternative](https://video-token.cc/compare/byteplus-modelark-alternative) · [fal.ai Video API Alternative](https://video-token.cc/compare/fal-ai-video-api-alternative) · [MiniMax H3 vs Seedance 2.5](https://video-token.cc/compare/minimax-h3-vs-seedance-2-5) · [Local GPU vs Cloud API & ComfyUI Guide](https://video-token.cc/blog/run-seedance-2-5-wan-3-0-locally-vs-cloud-api)
 
 ### Alibaba Wan 3.0 (`wan3.0-video` · 55% OFF & `wan3.0-video-prime` · 45% OFF)
 
@@ -51,7 +51,7 @@ Full interactive calculator & discount breakdown: [Discounted Seedance 2.5 & 2.5
 | Alibaba Cloud International — Prime (list) | List | $0.068 | $0.14 | $0.28 | $0.70 | $700 | Direct international cloud account |
 | Replicate / fal.ai (reference) | — | $0.05 | $0.10 | $0.15–$0.20 | $0.50 | $500 | General marketplace |
 
-Full interactive calculator: [Discounted Alibaba Wan 3.0 API Pricing (55% OFF)](https://video-token.cc/compare/wan-3-api-pricing)
+Full interactive calculator: [Discounted Alibaba Wan 3.0 API Pricing (55% OFF)](https://video-token.cc/compare/wan-3-api-pricing) · [International Alibaba DashScope Alternative](https://video-token.cc/compare/alibaba-dashscope-alternative) · [Seedance 2.5 & Wan 3.0 Prompt Library](https://video-token.cc/prompts)
 
 ---
 
@@ -73,7 +73,8 @@ Every script in this repository matches the exact live protocol contracts docume
 
 | File | Description |
 | --- | --- |
-| [`BYTEPLUS-ALTERNATIVE.md`](BYTEPLUS-ALTERNATIVE.md) | 5-minute migration guide from BytePlus ModelArk to VideoToken for discounted Seedance 2.5 & 2.5 Flash (28% OFF official Ark v3 token rates + flat 50% OFF per-second R2 CDN tiers) |
+| [`python-sdk/`](python-sdk/) | **Zero-dependency `videotoken` Python SDK & CLI** (`pip install videotoken` / stdlib only) — live `/api/pricing` lookup, cost estimator, Seedance 2.5 / Edit / Extend, and Wan 3.0 generation + polling |
+| [`BYTEPLUS-ALTERNATIVE.md`](BYTEPLUS-ALTERNATIVE.md) | 5-minute migration guide from BytePlus ModelArk to VideoToken for discounted Seedance 2.5 & 2.5 Flash (28% OFF official Ark v3 token rates + flat 50% OFF per-second tiers) |
 | [`python/fetch_live_pricing.py`](python/fetch_live_pricing.py) | Query `GET /api/pricing` (no API key needed) and dynamically print every currently published model, live discounted USD rates, and monthly cost estimates |
 | [`python/seedance_text_to_video.py`](python/seedance_text_to_video.py) | Submit `seedance-2-5` / `seedance-2-5-flash` / `seedance-2-0*` via `POST /v1/videos/generations` → `GET /v1/tasks/{task_id}` (or Official Ark token tiers `doubao-seedance-*` via `POST /api/v3/contents/generations/tasks`) with `Idempotency-Key` |
 | [`python/seedance_edit_extend.py`](python/seedance_edit_extend.py) | Seedance 2.5 **Video Editing (`omni_reference_task_type: "edit"`)** & **Video Extension (`"extend"`)** across both `seedance-2-5*` (R2 CDN) and `doubao-seedance-2-5*` (Ark v3, supports `duration: -1` & `ratio: "adaptive"`) |

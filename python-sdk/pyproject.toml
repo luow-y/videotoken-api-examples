@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "videotoken"
+version = "0.1.0"
+description = "Zero-dependency Python SDK for VideoToken (video-token.cc): ByteDance Seedance 2.5 (50% OFF) and Alibaba Wan 3.0 (55% OFF) AI video APIs from $1 with unlimited concurrency."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "VideoToken", email = "support@video-token.cc" }
+]
+keywords = [
+  "ai-video",
+  "seedance",
+  "seedance-2.5",
+  "seedance-2.0",
+  "wan-3.0",
+  "alibaba-wan",
+  "video-generation-api",
+  "text-to-video",
+  "image-to-video",
+  "videotoken"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = []
+
+[project.scripts]
+videotoken = "videotoken.__main__:main"
+
+[project.urls]
+Homepage = "https://video-token.cc"
+Pricing = "https://video-token.cc/compare/ai-video-api-pricing-2026"
+"Seedance 2.5 Pricing" = "https://video-token.cc/compare/seedance-api-pricing"
+"Alibaba Wan 3.0 Pricing" = "https://video-token.cc/compare/wan-3-api-pricing"
+Documentation = "https://video-token.cc/docs"
+Repository = "https://github.com/luow-y/videotoken-api-examples"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
