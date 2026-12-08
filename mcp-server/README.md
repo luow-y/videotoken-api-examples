@@ -1,6 +1,14 @@
 # VideoToken MCP Server (`videotoken-mcp-server`)
 
-Zero-dependency **Model Context Protocol (MCP)** server connecting **Claude Desktop, Claude Code, Cursor, Windsurf, OpenClaw, and Antigravity** to **VideoToken** ([video-token.cc](https://video-token.cc)) — **Alibaba HappyWan / Wan 4.0 (50% OFF official from $1, 4–45s)**, ByteDance **Seedance 2.5 / Flash (50% OFF official from $1)**, and Alibaba **Wan 3.0 / Prime (55% / 45% OFF official from $1)**.
+[![VideoToken MCP server](https://glama.ai/mcp/servers/luow-y/videotoken-api-examples/badges/score.svg)](https://glama.ai/mcp/servers/luow-y/videotoken-api-examples)
+
+Zero-dependency **Model Context Protocol (MCP)** server connecting **Claude Desktop, Claude Code, Cursor, Windsurf, OpenClaw, and Antigravity** to **VideoToken** ([video-token.cc](https://video-token.cc)) — **Alibaba HappyWan (HappyHorse 1.0/1.1 · Wan 4.0, 50% OFF official from $1, 4–45s)**, ByteDance **Seedance 2.5 / Flash (50% OFF official from $1)**, and Alibaba **Wan 3.0 / Prime (55% / 45% OFF official from $1)**.
+
+## Glama MCP Server Directory
+
+View this server on [Glama MCP Servers](https://glama.ai/mcp/servers/luow-y/videotoken-api-examples) to:
+- browse the server's available MCP tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector) before installing locally
 
 ## Available MCP Tools
 

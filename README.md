@@ -12,6 +12,7 @@
 [![Live Pricing API](https://img.shields.io/badge/Live%20Pricing-GET%20%2Fapi%2Fpricing-0ea5e9)](https://video-token.cc/models)
 [![Online Studio](https://img.shields.io/badge/Try%20Online-VideoToken%20Studio-6366f1)](https://video-token.cc/studio)
 [![API Docs](https://img.shields.io/badge/Docs-video--token.cc%2Fdocs-10b981)](https://video-token.cc/docs)
+[![VideoToken MCP server](https://glama.ai/mcp/servers/luow-y/videotoken-api-examples/badges/score.svg)](https://glama.ai/mcp/servers/luow-y/videotoken-api-examples)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
@@ -100,7 +101,7 @@ Every script in this repository matches the exact live protocol contracts docume
 | [`curl/examples.sh`](curl/examples.sh) | Copy-ready cURL cookbook for live discounted pricing, **Alibaba HappyWan (Wan 4.0, 50% OFF)**, `seedance-2-5`, Draft Mode 480p → 4K, Official Ark v3 `doubao-seedance-2-5-260628` (28% OFF), and Wan 3.0 (Standard + DashScope native) |
 | [`n8n/seedance-2-5-video-automation.json`](n8n/seedance-2-5-video-automation.json) | Import-ready **n8n workflow JSON** for Seedance 2.5 / 2.5 Flash (50% OFF from `$1`, Draft Mode, `first_frame_url`, `Idempotency-Key`, async Wait+Poll loop) |
 | [`n8n/wan-3-0-batch-shorts-automation.json`](n8n/wan-3-0-batch-shorts-automation.json) | Import-ready **n8n workflow JSON** for Alibaba Wan 3.0 faceless Shorts / TikTok factories (55% OFF from `$1`, ~`$0.23`/5s 720p clip, async Wait+Poll loop) |
-| [`mcp-server/`](mcp-server/) | Zero-dependency **MCP Server (`videotoken-mcp-server`)** for Claude Desktop, Claude Code, Cursor, Windsurf, OpenClaw & Smithery (6 tools + live pricing resource) |
+| [`mcp-server/`](mcp-server/) | Zero-dependency **MCP Server (`videotoken-mcp-server`)** for Claude Desktop, Claude Code, Cursor, Windsurf, OpenClaw & Glama ([browse tools & quality score on Glama](https://glama.ai/mcp/servers/luow-y/videotoken-api-examples) or test with [MCP Inspector](https://glama.ai/mcp/inspector)) |
 | [`skills/videotoken-video-api/SKILL.md`](skills/videotoken-video-api/SKILL.md) | **OpenClaw / ClawHub & Agent Skill** (`npx skills add luow-y/videotoken-api-examples`) for autonomous video generation, editing, and cost estimation |
 | [`comfyui-videotoken/`](comfyui-videotoken/) | Zero-dependency **ComfyUI Custom Nodes** (Seedance 2.5 50% OFF, Video Edit/Extend, Alibaba Wan 3.0 55% OFF, Live Pricing) — run 4K & Wan 3.0 with zero local GPU VRAM |
 
