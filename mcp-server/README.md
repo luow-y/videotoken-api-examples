@@ -1,6 +1,6 @@
 # VideoToken MCP Server (`videotoken-mcp-server`)
 
-Zero-dependency **Model Context Protocol (MCP)** server connecting **Claude Desktop, Claude Code, Cursor, Windsurf, OpenClaw, and Antigravity** to **VideoToken** ([video-token.cc](https://video-token.cc)) — ByteDance **Seedance 2.5 / Flash (50% OFF official from $1)** and Alibaba **Wan 3.0 / Prime (55% / 45% OFF official from $1)**.
+Zero-dependency **Model Context Protocol (MCP)** server connecting **Claude Desktop, Claude Code, Cursor, Windsurf, OpenClaw, and Antigravity** to **VideoToken** ([video-token.cc](https://video-token.cc)) — **Alibaba HappyWan / Wan 4.0 (50% OFF official from $1, 4–45s)**, ByteDance **Seedance 2.5 / Flash (50% OFF official from $1)**, and Alibaba **Wan 3.0 / Prime (55% / 45% OFF official from $1)**.
 
 ## Available MCP Tools
 
@@ -10,7 +10,7 @@ Zero-dependency **Model Context Protocol (MCP)** server connecting **Claude Desk
 | `estimate_video_cost` | No | Computes per-clip and batch USD cost + savings vs BytePlus / Alibaba Cloud Intl list |
 | `generate_seedance_video` | Yes | Submits & polls `seedance-2-5` / `seedance-2-5-flash` (480p–4K, first/last frame, 480p Draft Mode → 1080p/4K) |
 | `edit_or_extend_seedance_video` | Yes | Seedance 2.5 video editing (`"edit"`) and extension (`"extend"`) via `omni_reference_task_type` (per-sec or Ark v3) |
-| `generate_wan3_video` | Yes | Submits & polls Alibaba `wan3.0-video` (55% OFF, `$0.0225–$0.09/s`) or `wan3.0-video-prime` (45% OFF) with native audio |
+| `generate_wan3_video` | Yes | Submits & polls Alibaba `happywan` (Wan 4.0, 50% OFF, `$0.025–$0.10/s`, 4–45s), `wan3.0-video` (55% OFF, `$0.0225–$0.09/s`), or `wan3.0-video-prime` (45% OFF) with native audio |
 | `check_video_task` | Yes | Polls any task ID across Seedance, Standard/Wan 3.0, or Official Ark v3 endpoints |
 
 ## Quick Setup (Claude Desktop / Cursor / Claude Code / Windsurf)

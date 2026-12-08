@@ -3,11 +3,12 @@
  * Zero-dependency Node.js 20+ example for VideoToken AI Video API.
  * Automatically picks the matching protocol for Official Recommended Seedance
  * (`POST /v1/videos/generations` -> `GET /v1/tasks/{task_id}`), Official Ark v3
- * token models (`POST /api/v3/contents/generations/tasks`), and Alibaba Wan 3.0
- * (`POST /v1/videos` -> `GET /v1/videos/{id}`).
+ * token models (`POST /api/v3/contents/generations/tasks`), and Alibaba HappyWan
+ * (Wan 4 / Wan 4.0) / Wan 3.0 (`POST /v1/videos` -> `GET /v1/videos/{id}`).
  *
  * Usage:
  *   export VIDEOTOKEN_API_KEY="vt_live_..."
+ *   node node/generate_video.mjs --model happywan --resolution 720p --duration 15
  *   node node/generate_video.mjs --model seedance-2-5 --resolution 720p --duration 5
  *   node node/generate_video.mjs --model seedance-2-5-flash --resolution 720p --duration 5
  *   node node/generate_video.mjs --model doubao-seedance-2-5-260628 --resolution 720p --duration 5

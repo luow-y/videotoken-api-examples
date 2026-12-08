@@ -3,9 +3,10 @@
  * VideoToken MCP Server (Model Context Protocol, JSON-RPC 2.0 over stdio)
  *
  * Zero runtime dependencies — requires Node.js 18+ (built-in fetch & crypto).
- * Exposes discounted ByteDance Seedance 2.5 / 2.5 Flash (50% OFF from $1) and
- * Alibaba Wan 3.0 / Prime (55% / 45% OFF from $1) to Claude Desktop, Claude Code,
- * Cursor, Windsurf, OpenClaw, Antigravity, and any MCP-compatible client.
+ * Exposes discounted Alibaba HappyWan / Wan 4.0 (50% OFF from $1, 4-45s, 70 refs),
+ * ByteDance Seedance 2.5 / 2.5 Flash (50% OFF from $1), and Alibaba Wan 3.0 / Prime
+ * (55% / 45% OFF from $1) to Claude Desktop, Claude Code, Cursor, Windsurf,
+ * OpenClaw, Antigravity, and any MCP-compatible client.
  *
  * Environment variables:
  *   VIDEOTOKEN_API_KEY   Pay-as-you-go API key from https://video-token.cc/keys
@@ -34,6 +35,12 @@ const FALLBACK_RATES = {
     official_no_video: { '480p': 0.0703, '720p': 0.1512 },
     discount: '50% OFF official BytePlus Flash list from $1',
   },
+  'happywan': {
+    no_video: { '480p': 0.025, '720p': 0.05, '1080p': 0.10 },
+    with_video: { '480p': 0.025, '720p': 0.05, '1080p': 0.10 },
+    official_no_video: { '480p': 0.05, '720p': 0.10, '1080p': 0.20 },
+    discount: '50% OFF official Alibaba Cloud Intl list from $1 (HappyWan / Wan 4.0, 4-45s)',
+  },
   'wan3.0-video': {
     no_video: { '480p': 0.0225, '720p': 0.045, '1080p': 0.09 },
     with_video: { '480p': 0.0225, '720p': 0.045, '1080p': 0.09 },
@@ -52,13 +59,13 @@ const TOOLS = [
   {
     name: 'get_live_pricing',
     description:
-      'Fetch real-time published video models and discounted USD rates directly from https://video-token.cc/api/pricing (no API key required). Covers Seedance 2.5 / Flash (50% OFF), Official Ark v3 Tokens (28% OFF), and Alibaba Wan 3.0 / Prime (55% / 45% OFF) from $1 with zero monthly minimum.',
+      'Fetch real-time published video models and discounted USD rates directly from https://video-token.cc/api/pricing (no API key required). Covers Alibaba HappyWan / Wan 4.0 (50% OFF, 4-45s), Seedance 2.5 / Flash (50% OFF), Official Ark v3 Tokens (28% OFF), and Alibaba Wan 3.0 / Prime (55% / 45% OFF) from $1 with zero monthly minimum.',
     inputSchema: {
       type: 'object',
       properties: {
         model_filter: {
           type: 'string',
-          description: 'Optional substring filter, e.g. "seedance", "wan3", or "doubao".',
+          description: 'Optional substring filter, e.g. "happywan", "seedance", "wan3", or "doubao".',
         },
       },
       additionalProperties: false,
@@ -67,13 +74,13 @@ const TOOLS = [
   {
     name: 'estimate_video_cost',
     description:
-      'Calculate exact USD generation cost and savings vs official BytePlus / Alibaba Cloud International list prices for Seedance 2.5, Seedance 2.5 Flash, Alibaba Wan 3.0, or Wan 3.0 Prime (no API key required).',
+      'Calculate exact USD generation cost and savings vs official BytePlus / Alibaba Cloud International list prices for Alibaba HappyWan (Wan 4.0), Seedance 2.5, Seedance 2.5 Flash, Alibaba Wan 3.0, or Wan 3.0 Prime (no API key required).',
     inputSchema: {
       type: 'object',
       properties: {
         model: {
           type: 'string',
-          enum: ['seedance-2-5', 'seedance-2-5-flash', 'wan3.0-video', 'wan3.0-video-prime'],
+          enum: ['happywan', 'seedance-2-5', 'seedance-2-5-flash', 'wan3.0-video', 'wan3.0-video-prime'],
           description: 'Model ID to price.',
         },
         resolution: {
@@ -84,8 +91,8 @@ const TOOLS = [
         duration_seconds: {
           type: 'number',
           minimum: 2,
-          maximum: 30,
-          description: 'Clip length in seconds (4-30 for Seedance, 2-30 for Wan 3.0).',
+          maximum: 45,
+          description: 'Clip length in seconds (4-45 for HappyWan/Wan 4.0, 4-30 for Seedance, 2-30 for Wan 3.0).',
         },
         clip_count: {
           type: 'integer',
@@ -242,7 +249,7 @@ const TOOLS = [
   {
     name: 'generate_wan3_video',
     description:
-      'Generate an AI video with Alibaba Wan 3.0 (55% OFF official list: $0.0225/$0.045/$0.09/s) or Wan 3.0 Prime (45% OFF: $0.0374/$0.077/$0.154/s) with native synchronized audio and optional reference_video editing/extension.',
+      'Generate an AI video with Alibaba HappyWan / Wan 4.0 (50% OFF: $0.025/$0.05/$0.10/s, 4-45s), Alibaba Wan 3.0 (55% OFF: $0.0225/$0.045/$0.09/s, 2-30s), or Wan 3.0 Prime (45% OFF: $0.0374/$0.077/$0.154/s) with native synchronized audio and optional reference_video editing/extension.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -252,9 +259,9 @@ const TOOLS = [
         },
         model: {
           type: 'string',
-          enum: ['wan3.0-video', 'wan3.0-video-prime'],
+          enum: ['happywan', 'wan3.0-video', 'wan3.0-video-prime'],
           default: 'wan3.0-video',
-          description: 'wan3.0-video (55% OFF) or wan3.0-video-prime (45% OFF).',
+          description: 'happywan (Wan 4.0, 50% OFF, 4-45s), wan3.0-video (55% OFF, 2-30s), or wan3.0-video-prime (45% OFF).',
         },
         resolution: {
           type: 'string',
@@ -269,9 +276,9 @@ const TOOLS = [
         duration: {
           type: 'integer',
           minimum: -1,
-          maximum: 30,
+          maximum: 45,
           default: 5,
-          description: '2-30 seconds, or -1 for automatic model-chosen duration.',
+          description: '4-45 seconds for happywan (Wan 4.0); 2-30 seconds (or -1 auto) for wan3.0-video*.',
         },
         generate_audio: {
           type: 'boolean',

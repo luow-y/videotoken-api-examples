@@ -1,7 +1,8 @@
-# VideoToken API Examples — Discounted Seedance 2.5, 2.5 Flash & Alibaba Wan 3.0 API (Python SDK, Node.js, cURL, n8n, MCP, OpenClaw, ComfyUI)
+# VideoToken API Examples — Discounted Alibaba HappyWan (Wan 4 / Wan 4.0), Seedance 2.5 & Wan 3.0 API (Python SDK, Node.js, cURL, n8n, MCP, OpenClaw, ComfyUI)
 
-> **VideoToken** ([video-token.cc](https://video-token.cc)) is a discounted, self-serve AI video generation API gateway and browser-based [Online Studio](https://video-token.cc/studio) — a drop-in **BytePlus ModelArk & Alibaba Cloud DashScope alternative** with **full discounts starting from `$1` (zero monthly minimum, no contract)** and **unlimited concurrency** across **12 published video models** (live catalog synced via `GET /api/pricing`):
+> **VideoToken** ([video-token.cc](https://video-token.cc)) is a discounted, pay-as-you-go AI video generation API gateway and browser-based [Online Studio](https://video-token.cc/studio) — a drop-in **Alibaba Cloud DashScope & BytePlus ModelArk alternative** with **full public discounts starting from `$1` (zero monthly minimum, no contract)** and **unlimited concurrency** across **13 published video models** (live catalog synced via `GET /api/pricing`):
 >
+> - **NEW — Alibaba HappyWan (`happywan`, widely known as Wan 4 / Wan 4.0 / Black Falcon)**: **50% OFF** official Alibaba Cloud USD list from `$1` (`$0.025 / $0.05 / $0.10/s` vs `$0.05 / $0.10 / $0.20/s`), **4–45s single-pass multi-shot generation**, up to **70 multimodal reference assets** (50 images + 10 videos + 10 audio tracks), native audio, video `edit` & `extend`, **Cloudflare R2 CDN**
 > - **Alibaba Wan 3.0 (`wan3.0-video`) — Deep Partnership with Alibaba Cloud**: **55% OFF** official list from `$1` (`$0.0225 / $0.045 / $0.09/s` vs `$0.05 / $0.10 / $0.20/s`, 2–30s native audio, unlimited concurrency)
 > - **Alibaba Wan 3.0 Prime (`wan3.0-video-prime`) — Deep Partnership with Alibaba Cloud**: **45% OFF** official list from `$1` (`$0.0374 / $0.077 / $0.154/s` vs `$0.068 / $0.14 / $0.28/s`)
 > - **ByteDance Seedance 2.5 / 2.5 Flash / 2.0 Official Token (`doubao-seedance-*`)**: **28% OFF** BytePlus ModelArk list from `$1` (`$7.704 / $4.608` per 1M tokens for 2.5; `$5.04 / $3.096` for 2.5 Flash)
@@ -18,6 +19,20 @@
 ## Live Discounted USD Pricing Benchmark (December 2026)
 
 VideoToken anchors official lines directly to **Alibaba Cloud International (Singapore)** and **BytePlus ModelArk International** USD list prices and applies instant public discounts with zero subscription or enterprise gate. Always check the live active catalog and USD rates anytime at [video-token.cc/models](https://video-token.cc/models) or via `GET https://video-token.cc/api/pricing` (no authentication required, or run `python3 python/fetch_live_pricing.py`).
+
+### Alibaba HappyWan (`happywan` · Wan 4 / Wan 4.0 / Black Falcon · 50% OFF Official)
+
+Alibaba's flagship long-form multimodal video model — officially named **Alibaba HappyWan** (`model: "happywan"`), widely searched as **Alibaba Wan 4 / Wan 4.0**, **HappyWan 1.0**, or early arena codename **Black Falcon** — generates **4–45s continuous multi-shot sequences** in one API call with synchronized audio and up to **70 reference assets** (50 images, 10 videos, 10 audio tracks).
+
+| Provider / Model | Discount vs Official | 480p / sec | 720p / sec | 1080p / sec | 15s 720p Clip | 45s 720p Single-Pass | Delivery & Capabilities |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **VideoToken HappyWan** (`happywan`) | **50% OFF** | **$0.025** | **$0.05** | **$0.10** | **$0.75** | **$2.25** | **Cloudflare R2 CDN**, 4–45s, 70 refs, `edit` & `extend`, 100% auto-refund, unlimited concurrency from `$1` |
+| Alibaba Cloud International — Official (list) | List | $0.05 | $0.10 | $0.20 | $1.50 | $4.50 | Direct international cloud account |
+| Replicate / fal.ai (reference tier) | — | $0.05+ | $0.10+ | $0.20+ | $1.50+ | $4.50+ | General marketplace |
+
+> **Reference-Video Billing Transparency:** On `happywan` tasks with `reference_video` inputs (`edit` or `extend`), billed duration equals `output_video_duration + input_video_duration`. VideoToken probes your source video duration, settles exact decimal seconds, and automatically refunds any unused pre-hold (and refunds 100% on failed/moderated tasks).
+
+Full interactive calculator & engineering guides: [Alibaba HappyWan (Wan 4.0) API Pricing (50% OFF)](https://video-token.cc/compare/happywan-api-pricing) · [HappyWan Model Page](https://video-token.cc/models/happywan) · [HappyWan API Docs](https://video-token.cc/docs/video/happywan) · [HappyWan (Wan 4.0) Pricing & Integration Guide](https://video-token.cc/blog/alibaba-happywan-wan-4-0-api-pricing-and-guide) · [HappyWan vs Wan 3.0 vs Seedance 2.5](https://video-token.cc/blog/happywan-wan-4-0-vs-wan-3-0-vs-seedance-2-5)
 
 ### ByteDance Seedance 2.5 & Seedance 2.5 Flash (Discounted BytePlus ModelArk Alternative)
 
@@ -62,10 +77,10 @@ Every script in this repository matches the exact live protocol contracts docume
 | Protocol | Submit Endpoint | Poll Endpoint | Returned ID Field | Status Lifecycle | Output Video Field |
 | --- | --- | --- | --- | --- | --- |
 | **Native Recommended** (`seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0*`) | `POST /v1/videos/generations` (HTTP 202) | `GET /v1/tasks/{task_id}` | `task_id` | `pending` → `running` → `succeeded` / `failed` | `video_url` (R2 CDN) |
-| **Standard** (`wan3.0-video`, `wan3.0-video-prime`, all published models) | `POST /v1/videos` (HTTP 200) | `GET /v1/videos/{id}` | `id` | `queued` → `in_progress` → `completed` / `failed` | `video_url` (R2 CDN on Wan 3.0) |
+| **Standard** (`happywan`, `wan3.0-video`, `wan3.0-video-prime`, all published models) | `POST /v1/videos` (HTTP 200) | `GET /v1/videos/{id}` | `id` | `queued` → `in_progress` → `completed` / `failed` | `video_url` (R2 CDN on HappyWan & Wan 3.0) |
 | **Volcengine Ark v3** (`seedance-2-5`, `doubao-seedance-2-5-260628`) | `POST /api/v3/contents/generations/tasks` | `GET /api/v3/contents/generations/tasks/{id}` | `id` | `queued` → `running` → `succeeded` / `failed` / `cancelled` | `content.video_url` |
 | **NewAPI JSON** (`seedance-2-5`, `doubao-seedance-2-5-260628`) | `POST /v1/video/generations` | `GET /v1/video/generations/{task_id}` | `task_id` | `queued` → `in_progress` → `completed` / `failed` | `url` |
-| **Wan DashScope Native** (`wan3.0-video`, `wan3.0-video-prime`) | `POST /api/v1/services/aigc/video-generation/video-synthesis` (`X-DashScope-Async: enable`) | `GET /api/v1/tasks/{task_id}` | `output.task_id` | `PENDING` → `RUNNING` → `SUCCEEDED` / `FAILED` | `output.video_url` (R2 CDN) |
+| **Wan DashScope Native** (`happywan`, `wan3.0-video`, `wan3.0-video-prime`) | `POST /api/v1/services/aigc/video-generation/video-synthesis` (`X-DashScope-Async: enable`) | `GET /api/v1/tasks/{task_id}` | `output.task_id` | `PENDING` → `RUNNING` → `SUCCEEDED` / `FAILED` | `output.video_url` (R2 CDN) |
 
 ---
 
@@ -79,9 +94,10 @@ Every script in this repository matches the exact live protocol contracts docume
 | [`python/seedance_text_to_video.py`](python/seedance_text_to_video.py) | Submit `seedance-2-5` / `seedance-2-5-flash` / `seedance-2-0*` via `POST /v1/videos/generations` → `GET /v1/tasks/{task_id}` (or Official Ark token tiers `doubao-seedance-*` via `POST /api/v3/contents/generations/tasks`) with `Idempotency-Key` |
 | [`python/seedance_edit_extend.py`](python/seedance_edit_extend.py) | Seedance 2.5 **Video Editing (`omni_reference_task_type: "edit"`)** & **Video Extension (`"extend"`)** across both `seedance-2-5*` (R2 CDN) and `doubao-seedance-2-5*` (Ark v3, supports `duration: -1` & `ratio: "adaptive"`) |
 | [`python/seedance_draft_to_4k.py`](python/seedance_draft_to_4k.py) | Two-stage **Draft Mode** (text or `first_frame` 480p draft → promote `draft_task` to `1080p`/`4k` on `seedance-2-5` R2 CDN, or `720p`/`1080p`/`4k` on `doubao-seedance-2-5-260628` Ark v3) |
+| [`python/happywan_video_generation.py`](python/happywan_video_generation.py) | Call discounted **Alibaba HappyWan (Wan 4 / Wan 4.0, 50% OFF)** via DashScope native (`/api/v1/services/aigc/video-generation/video-synthesis`) or `--standard` (`/v1/videos`) — 4–45s multi-shot, multi-reference images/videos/audio, `edit` & `extend` |
 | [`python/wan3_video_generation.py`](python/wan3_video_generation.py) | Call discounted Alibaba Wan 3.0 (`wan3.0-video` 55% OFF, `wan3.0-video-prime` 45% OFF) via Standard `POST /v1/videos` or `--native` DashScope `POST /api/v1/services/aigc/video-generation/video-synthesis` |
-| [`node/generate_video.mjs`](node/generate_video.mjs) | Zero-dependency Node.js 20+ script with protocol-aware routing for `seedance-2-5`, `seedance-2-5-flash`, `doubao-seedance-2-5-260628`, and `wan3.0-video` |
-| [`curl/examples.sh`](curl/examples.sh) | Copy-ready cURL cookbook for live discounted pricing, `seedance-2-5`, Draft Mode 480p → 4K, Official Ark v3 `doubao-seedance-2-5-260628` (28% OFF), and Wan 3.0 (Standard + DashScope native) |
+| [`node/generate_video.mjs`](node/generate_video.mjs) | Zero-dependency Node.js 20+ script with protocol-aware routing for `happywan`, `seedance-2-5`, `seedance-2-5-flash`, `doubao-seedance-2-5-260628`, and `wan3.0-video` |
+| [`curl/examples.sh`](curl/examples.sh) | Copy-ready cURL cookbook for live discounted pricing, **Alibaba HappyWan (Wan 4.0, 50% OFF)**, `seedance-2-5`, Draft Mode 480p → 4K, Official Ark v3 `doubao-seedance-2-5-260628` (28% OFF), and Wan 3.0 (Standard + DashScope native) |
 | [`n8n/seedance-2-5-video-automation.json`](n8n/seedance-2-5-video-automation.json) | Import-ready **n8n workflow JSON** for Seedance 2.5 / 2.5 Flash (50% OFF from `$1`, Draft Mode, `first_frame_url`, `Idempotency-Key`, async Wait+Poll loop) |
 | [`n8n/wan-3-0-batch-shorts-automation.json`](n8n/wan-3-0-batch-shorts-automation.json) | Import-ready **n8n workflow JSON** for Alibaba Wan 3.0 faceless Shorts / TikTok factories (55% OFF from `$1`, ~`$0.23`/5s 720p clip, async Wait+Poll loop) |
 | [`mcp-server/`](mcp-server/) | Zero-dependency **MCP Server (`videotoken-mcp-server`)** for Claude Desktop, Claude Code, Cursor, Windsurf, OpenClaw & Smithery (6 tools + live pricing resource) |
@@ -106,6 +122,9 @@ Create an API key at [video-token.cc/keys](https://video-token.cc/keys), then ru
 export VIDEOTOKEN_API_KEY="vt_live_..."
 pip install requests
 
+# Discounted Alibaba HappyWan / Wan 4.0 (50% OFF Alibaba Cloud Intl, R2 CDN, 4-45s, $0.05/s 720p)
+python3 python/happywan_video_generation.py --resolution 720p --duration 15
+
 # Discounted Official Recommended Seedance 2.5 (50% OFF BytePlus official, R2 CDN, 480p-4K, Draft Mode)
 python3 python/seedance_text_to_video.py --model seedance-2-5 --resolution 720p --duration 5
 
@@ -123,6 +142,7 @@ python3 python/wan3_video_generation.py --model wan3.0-video --resolution 720p -
 
 ```bash
 export VIDEOTOKEN_API_KEY="vt_live_..."
+node node/generate_video.mjs --model happywan --resolution 720p --duration 15
 node node/generate_video.mjs --model seedance-2-5 --resolution 720p --duration 5
 node node/generate_video.mjs --model seedance-2-5-flash --resolution 720p --duration 5
 node node/generate_video.mjs --model wan3.0-video --resolution 720p --duration 5
@@ -144,6 +164,11 @@ node node/generate_video.mjs --model wan3.0-video --resolution 720p --duration 5
 ## Helpful Links
 
 - **Live Discounted Models & Pricing:** https://video-token.cc/models
+- **Alibaba HappyWan (Wan 4 / Wan 4.0) Pricing Comparison (50% OFF):** https://video-token.cc/compare/happywan-api-pricing
+- **Alibaba HappyWan Model Page (`happywan`, 4–45s, 70 Refs):** https://video-token.cc/models/happywan
+- **Alibaba HappyWan API Documentation:** https://video-token.cc/docs/video/happywan
+- **Alibaba HappyWan (Wan 4.0) Pricing & Integration Guide:** https://video-token.cc/blog/alibaba-happywan-wan-4-0-api-pricing-and-guide
+- **HappyWan (Wan 4.0) vs Wan 3.0 vs Seedance 2.5 Benchmark:** https://video-token.cc/blog/happywan-wan-4-0-vs-wan-3-0-vs-seedance-2-5
 - **Seedance 2.5 Discount Comparison:** https://video-token.cc/compare/seedance-api-pricing
 - **Alibaba Wan 3.0 Discount Comparison (55% OFF):** https://video-token.cc/compare/wan-3-api-pricing
 - **Seedance 2.5 Model Page (`seedance-2-5`):** https://video-token.cc/models/seedance-2-5

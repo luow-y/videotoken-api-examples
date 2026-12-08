@@ -70,14 +70,25 @@ try {
   assert.equal(estData.estimated_total_usd, 225);
   assert.equal(estData.estimated_savings_usd, 275);
 
+  // 3b. Offline cost estimation (Alibaba HappyWan / Wan 4.0 50% OFF, 15s 720p)
+  const hwEst = await rpc(31, 'tools/call', {
+    name: 'estimate_video_cost',
+    arguments: { model: 'happywan', resolution: '720p', duration_seconds: 15, clip_count: 100 },
+  });
+  assert.equal(hwEst.result.isError, undefined);
+  const hwEstData = JSON.parse(hwEst.result.content[0].text);
+  assert.equal(hwEstData.rate_usd_per_second, 0.05);
+  assert.equal(hwEstData.estimated_total_usd, 75);
+  assert.equal(hwEstData.estimated_savings_usd, 75);
+
   // 4. Live pricing fetch from https://video-token.cc/api/pricing
   const live = await rpc(4, 'tools/call', {
     name: 'get_live_pricing',
-    arguments: { model_filter: 'wan3.0-video' },
+    arguments: { model_filter: 'happywan' },
   });
   assert.equal(live.result.isError, undefined);
   const liveData = JSON.parse(live.result.content[0].text);
-  assert.ok(liveData.matched_count >= 2, `Expected >=2 wan3.0 models, got ${liveData.matched_count}`);
+  assert.ok(liveData.matched_count >= 1, `Expected >=1 happywan model, got ${liveData.matched_count}`);
 
   // 5. Helpful missing API key error on generation call
   const noKey = await rpc(5, 'tools/call', {

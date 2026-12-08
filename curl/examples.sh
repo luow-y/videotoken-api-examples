@@ -72,7 +72,32 @@ curl -s -X POST "${BASE_URL}/api/v3/contents/generations/tasks" \
     "generate_audio": true
   }'
 
-# 5. Discounted Alibaba Wan 3.0 (55% OFF Alibaba Cloud Intl, 480p-1080p, R2 CDN, 2-30s or -1 auto) — 5s 720p ($0.045/s -> ~$0.23)
+# 6. Discounted Alibaba HappyWan / Wan 4.0 (50% OFF Alibaba Cloud Intl, 4-45s, 70 refs, R2 CDN) — 15s 720p ($0.05/s -> $0.75)
+# DashScope Native contract: POST /api/v1/services/aigc/video-generation/video-synthesis -> Poll GET /api/v1/tasks/{task_id} (SUCCEEDED)
+curl -s -X POST "${BASE_URL}/api/v1/services/aigc/video-generation/video-synthesis" \
+  -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -H "X-DashScope-Async: enable" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -d '{
+    "model": "happywan",
+    "input": {
+      "prompt": "Multi-shot 15s Kyoto teahouse in warm evening rain: slow dolly through shoji doors, macro matcha whisking with steam, serene pull-back to courtyard lanterns, gentle shamisen and rain audio"
+    },
+    "parameters": {
+      "resolution": "720p",
+      "ratio": "16:9",
+      "duration": 15,
+      "audio": true
+    }
+  }'
+
+# HappyWan Reference-Video Extend (bills output + input_video_duration; unused pre-hold auto-refunded):
+# curl -s -X POST "${BASE_URL}/api/v1/services/aigc/video-generation/video-synthesis" \
+#   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" -H "Content-Type: application/json" -H "X-DashScope-Async: enable" \
+#   -d '{"model":"happywan","input":{"prompt":"Continue seamlessly from the final frame as the camera rises into lantern-lit snow","media":[{"type":"reference_video","url":"https://cdn.example.com/source.mp4"}]},"parameters":{"resolution":"720p","ratio":"auto","duration":8,"audio":true,"omni_reference_task_type":"extend"}}'
+
+# 7. Discounted Alibaba Wan 3.0 (55% OFF Alibaba Cloud Intl, 480p-1080p, R2 CDN, 2-30s or -1 auto) — 5s 720p ($0.045/s -> ~$0.23)
 # Standard contract: POST /v1/videos -> Poll GET /v1/videos/{id} (status: completed)
 curl -s -X POST "${BASE_URL}/v1/videos" \
   -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}" \
@@ -87,8 +112,8 @@ curl -s -X POST "${BASE_URL}/v1/videos" \
     "generate_audio": true
   }'
 
-# 6. Poll endpoints (match your submission protocol):
+# 8. Poll endpoints (match your submission protocol):
 #   Native Recommended (/v1/videos/generations):            curl -s "${BASE_URL}/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
 #   Official Ark v3 (/api/v3/contents/generations/tasks):   curl -s "${BASE_URL}/api/v3/contents/generations/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
 #   Standard (/v1/videos):                                  curl -s "${BASE_URL}/v1/videos/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
-#   DashScope Native (Wan 3.0):                             curl -s "${BASE_URL}/api/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
+#   DashScope Native (HappyWan / Wan 4.0 & Wan 3.0):        curl -s "${BASE_URL}/api/v1/tasks/TASK_ID" -H "Authorization: Bearer ${VIDEOTOKEN_API_KEY}"
