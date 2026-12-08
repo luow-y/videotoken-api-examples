@@ -1,8 +1,8 @@
-# VideoToken API Examples — Discounted Alibaba HappyWan (Wan 4 / Wan 4.0), Seedance 2.5 & Wan 3.0 API (Python SDK, Node.js, cURL, n8n, MCP, OpenClaw, ComfyUI)
+# VideoToken API Examples — Discounted Alibaba HappyWan (HappyHorse 1.0/1.1 · Wan 4.0), Seedance 2.5 & Wan 3.0 API (Python SDK, Node.js, cURL, n8n, MCP, OpenClaw, ComfyUI)
 
 > **VideoToken** ([video-token.cc](https://video-token.cc)) is a discounted, pay-as-you-go AI video generation API gateway and browser-based [Online Studio](https://video-token.cc/studio) — a drop-in **Alibaba Cloud DashScope & BytePlus ModelArk alternative** with **full public discounts starting from `$1` (zero monthly minimum, no contract)** and **unlimited concurrency** across **13 published video models** (live catalog synced via `GET /api/pricing`):
 >
-> - **NEW — Alibaba HappyWan (`happywan`, widely known as Wan 4 / Wan 4.0 / Black Falcon)**: **50% OFF** official Alibaba Cloud USD list from `$1` (`$0.025 / $0.05 / $0.10/s` vs `$0.05 / $0.10 / $0.20/s`), **4–45s single-pass multi-shot generation**, up to **70 multimodal reference assets** (50 images + 10 videos + 10 audio tracks), native audio, video `edit` & `extend`, **Cloudflare R2 CDN**
+> - **NEW — Alibaba HappyWan (`happywan`, official Wan + HappyHorse 1.0/1.1 merger · Wan 4.0 / Black Falcon)**: **50% OFF** official Alibaba Cloud USD list from `$1` (`$0.025 / $0.05 / $0.10/s` vs `$0.05 / $0.10 / $0.20/s`), **4–45s single-pass multi-shot generation**, up to **70 multimodal reference assets** (50 images + 10 videos + 10 audio tracks), native audio, video `edit` & `extend`, **Cloudflare R2 CDN**
 > - **Alibaba Wan 3.0 (`wan3.0-video`) — Deep Partnership with Alibaba Cloud**: **55% OFF** official list from `$1` (`$0.0225 / $0.045 / $0.09/s` vs `$0.05 / $0.10 / $0.20/s`, 2–30s native audio, unlimited concurrency)
 > - **Alibaba Wan 3.0 Prime (`wan3.0-video-prime`) — Deep Partnership with Alibaba Cloud**: **45% OFF** official list from `$1` (`$0.0374 / $0.077 / $0.154/s` vs `$0.068 / $0.14 / $0.28/s`)
 > - **ByteDance Seedance 2.5 / 2.5 Flash / 2.0 Official Token (`doubao-seedance-*`)**: **28% OFF** BytePlus ModelArk list from `$1` (`$7.704 / $4.608` per 1M tokens for 2.5; `$5.04 / $3.096` for 2.5 Flash)
@@ -20,19 +20,19 @@
 
 VideoToken anchors official lines directly to **Alibaba Cloud International (Singapore)** and **BytePlus ModelArk International** USD list prices and applies instant public discounts with zero subscription or enterprise gate. Always check the live active catalog and USD rates anytime at [video-token.cc/models](https://video-token.cc/models) or via `GET https://video-token.cc/api/pricing` (no authentication required, or run `python3 python/fetch_live_pricing.py`).
 
-### Alibaba HappyWan (`happywan` · Wan 4 / Wan 4.0 / Black Falcon · 50% OFF Official)
+### Alibaba HappyWan (`happywan` · HappyHorse 1.0/1.1 Merger · Wan 4.0 / Black Falcon · 50% OFF Official)
 
-Alibaba's flagship long-form multimodal video model — officially named **Alibaba HappyWan** (`model: "happywan"`), widely searched as **Alibaba Wan 4 / Wan 4.0**, **HappyWan 1.0**, or early arena codename **Black Falcon** — generates **4–45s continuous multi-shot sequences** in one API call with synchronized audio and up to **70 reference assets** (50 images, 10 videos, 10 audio tracks).
+Alibaba's official next-generation flagship video model combining the **Wan** and **HappyHorse (1.0 / 1.1)** research lines — officially named **Alibaba HappyWan** (`model: "happywan"`), widely searched as **HappyHorse API**, **Happy Horse 1.1**, **Alibaba Wan 4 / Wan 4.0**, **HappyWan 1.0**, or early arena codename **Black Falcon** (closed-weight cloud API only) — generates **4–45s continuous multi-shot sequences** in one API call with synchronized audio and up to **70 reference assets** (50 images, 10 videos, 10 audio tracks).
 
 | Provider / Model | Discount vs Official | 480p / sec | 720p / sec | 1080p / sec | 15s 720p Clip | 45s 720p Single-Pass | Delivery & Capabilities |
 | --- | :---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **VideoToken HappyWan** (`happywan`) | **50% OFF** | **$0.025** | **$0.05** | **$0.10** | **$0.75** | **$2.25** | **Cloudflare R2 CDN**, 4–45s, 70 refs, `edit` & `extend`, 100% auto-refund, unlimited concurrency from `$1` |
+| **VideoToken HappyWan / HappyHorse** (`happywan`) | **50% OFF** | **$0.025** | **$0.05** | **$0.10** | **$0.75** | **$2.25** | **Cloudflare R2 CDN**, 4–45s, 70 refs, `edit` & `extend`, 100% auto-refund, unlimited concurrency from `$1` |
 | Alibaba Cloud International — Official (list) | List | $0.05 | $0.10 | $0.20 | $1.50 | $4.50 | Direct international cloud account |
 | Replicate / fal.ai (reference tier) | — | $0.05+ | $0.10+ | $0.20+ | $1.50+ | $4.50+ | General marketplace |
 
 > **Reference-Video Billing Transparency:** On `happywan` tasks with `reference_video` inputs (`edit` or `extend`), billed duration equals `output_video_duration + input_video_duration`. VideoToken probes your source video duration, settles exact decimal seconds, and automatically refunds any unused pre-hold (and refunds 100% on failed/moderated tasks).
 
-Full interactive calculator & engineering guides: [Alibaba HappyWan (Wan 4.0) API Pricing (50% OFF)](https://video-token.cc/compare/happywan-api-pricing) · [HappyWan Model Page](https://video-token.cc/models/happywan) · [HappyWan API Docs](https://video-token.cc/docs/video/happywan) · [HappyWan (Wan 4.0) Pricing & Integration Guide](https://video-token.cc/blog/alibaba-happywan-wan-4-0-api-pricing-and-guide) · [HappyWan vs Wan 3.0 vs Seedance 2.5](https://video-token.cc/blog/happywan-wan-4-0-vs-wan-3-0-vs-seedance-2-5)
+Full interactive calculator & engineering guides: [Alibaba HappyWan (HappyHorse / Wan 4.0) API Pricing (50% OFF)](https://video-token.cc/compare/happywan-api-pricing) · [HappyWan Model Page](https://video-token.cc/models/happywan) · [HappyWan API Docs](https://video-token.cc/docs/video/happywan) · [HappyWan (HappyHorse / Wan 4.0) Pricing & Integration Guide](https://video-token.cc/blog/alibaba-happywan-wan-4-0-api-pricing-and-guide) · [HappyWan (HappyHorse 1.1) vs Seedance 2.5 / 2.0 & Wan 3.0](https://video-token.cc/blog/happywan-wan-4-0-vs-wan-3-0-vs-seedance-2-5)
 
 ### ByteDance Seedance 2.5 & Seedance 2.5 Flash (Discounted BytePlus ModelArk Alternative)
 
@@ -54,7 +54,7 @@ Full interactive calculator & engineering guides: [Alibaba HappyWan (Wan 4.0) AP
 | **`doubao-seedance-2-5-flash-261115`** | **28% OFF** | **$5.04** (list $7.00) / 1M | **$3.096** (list $4.30) / 1M | — | — |
 | **`doubao-seedance-2-0-260128`** | **28% OFF** | **$5.04** (list $7.00) / 1M | **$3.096** (list $4.30) / 1M | **$5.544** ($7.70) / **$3.384** ($4.70) | **$2.88** ($4.00) / **$1.728** ($2.40) |
 
-Full interactive calculators & provider comparisons: [2026 7-Model AI Video API Pricing](https://video-token.cc/compare/ai-video-api-pricing-2026) · [Seedance 2.5 Discounts](https://video-token.cc/compare/seedance-api-pricing) · [BytePlus ModelArk Alternative](https://video-token.cc/compare/byteplus-modelark-alternative) · [fal.ai Video API Alternative](https://video-token.cc/compare/fal-ai-video-api-alternative) · [MiniMax H3 vs Seedance 2.5](https://video-token.cc/compare/minimax-h3-vs-seedance-2-5) · [Local GPU vs Cloud API & ComfyUI Guide](https://video-token.cc/blog/run-seedance-2-5-wan-3-0-locally-vs-cloud-api)
+Full interactive calculators & provider comparisons: [2026 7-Model AI Video API Pricing](https://video-token.cc/compare/ai-video-api-pricing-2026) · [Seedance 2.5 Discounts](https://video-token.cc/compare/seedance-api-pricing) · [Seedance 2.5 vs Seedance 2.0 Upgrade Guide](https://video-token.cc/blog/seedance-2-5-vs-seedance-2-0-api-pricing-and-upgrade-guide) · [BytePlus ModelArk Alternative](https://video-token.cc/compare/byteplus-modelark-alternative) · [fal.ai Video API Alternative](https://video-token.cc/compare/fal-ai-video-api-alternative) · [MiniMax H3 vs Seedance 2.5](https://video-token.cc/compare/minimax-h3-vs-seedance-2-5) · [Local GPU vs Cloud API & ComfyUI Guide](https://video-token.cc/blog/run-seedance-2-5-wan-3-0-locally-vs-cloud-api)
 
 ### Alibaba Wan 3.0 (`wan3.0-video` · 55% OFF & `wan3.0-video-prime` · 45% OFF)
 
