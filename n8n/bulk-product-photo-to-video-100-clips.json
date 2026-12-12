@@ -1,0 +1,164 @@
+{
+  "name": "VideoToken — Bulk Product Photo to Video (100 Clips for $22.50 on Wan 3.0)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Replace this node with Google Sheets, Airtable, or Shopify product rows\nreturn [\n  {\n    json: {\n      sku: 'SKU-SERUM-01',\n      image_url: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=1280',\n      prompt: 'Slow macro orbit around glass skincare serum bottle on wet marble, warm studio rim lighting, subtle water droplets, commercial ad footage',\n      model: 'wan3.0-video',\n      resolution: '720p',\n      duration: 5\n    }\n  },\n  {\n    json: {\n      sku: 'SKU-SNEAKER-02',\n      image_url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1280',\n      prompt: 'Dynamic low-angle FPV sweep around minimalist red sneaker on matte concrete, crisp commercial lighting, ultra sharp fabric texture',\n      model: 'wan3.0-video',\n      resolution: '720p',\n      duration: 5\n    }\n  }\n];"
+      },
+      "id": "sample-skus",
+      "name": "Product Rows (Replace With Sheets/CSV)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://video-token.cc/v1/videos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.VIDEOTOKEN_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model || 'wan3.0-video', prompt: $json.prompt, image_url: $json.image_url, resolution: $json.resolution || '720p', duration: Number($json.duration || 5) }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "submit-video",
+      "name": "Submit Video Task (VideoToken)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "amount": 12,
+        "unit": "seconds"
+      },
+      "id": "wait-poll",
+      "name": "Wait 12s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://video-token.cc/v1/videos/' + $json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.VIDEOTOKEN_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "poll-status",
+      "name": "Poll Task Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1140, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "is-terminal",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "succeeded",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "is-failed",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        }
+      },
+      "id": "check-done",
+      "name": "Succeeded or Failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1380, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Completed items include permanent Cloudflare R2 video_url.\n// Failed items are automatically 100% refunded to your VideoToken USD balance.\nreturn $input.all().map(item => ({\n  json: {\n    task_id: item.json.id,\n    status: item.json.status,\n    video_url: item.json.video_url || null,\n    error_code: item.json.error_code || null,\n    refunded: item.json.status === 'failed'\n  }\n}));"
+      },
+      "id": "format-output",
+      "name": "Format Final R2 URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1640, 220]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Product Rows (Replace With Sheets/CSV)", "type": "main", "index": 0 }]]
+    },
+    "Product Rows (Replace With Sheets/CSV)": {
+      "main": [[{ "node": "Submit Video Task (VideoToken)", "type": "main", "index": 0 }]]
+    },
+    "Submit Video Task (VideoToken)": {
+      "main": [[{ "node": "Wait 12s", "type": "main", "index": 0 }]]
+    },
+    "Wait 12s": {
+      "main": [[{ "node": "Poll Task Status", "type": "main", "index": 0 }]]
+    },
+    "Poll Task Status": {
+      "main": [[{ "node": "Succeeded or Failed?", "type": "main", "index": 0 }]]
+    },
+    "Succeeded or Failed?": {
+      "main": [
+        [{ "node": "Format Final R2 URLs", "type": "main", "index": 0 }],
+        [{ "node": "Wait 12s", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "notes": "Requires VIDEOTOKEN_API_KEY env var. Get a pay-as-you-go key from $1 at https://video-token.cc/solutions/bulk-video-generator"
+  }
+}

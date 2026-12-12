@@ -15,6 +15,14 @@
 [![VideoToken MCP server](https://glama.ai/mcp/servers/luow-y/videotoken-api-examples/badges/score.svg)](https://glama.ai/mcp/servers/luow-y/videotoken-api-examples)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+## Commercial Solutions & Batch Workflows
+
+- **[Image-to-Video & Text-to-Video API](https://video-token.cc/solutions/image-to-video-api)** — Unified REST, DashScope & Ark endpoints at 50%–55% off official rates (`$0.045/s` Wan 3.0 720p, `$0.23 / 5s` clip)
+- **[Bulk AI Video & B-Roll Generator](https://video-token.cc/solutions/bulk-video-generator)** — Generate **100 × 5s 720p clips for `$22.50`** (vs `$50.00` official) via n8n (`n8n/bulk-product-photo-to-video-100-clips.json`) or parallel REST API
+- **[Product Photo to Video (E-Commerce)](https://video-token.cc/solutions/product-photo-to-video)** — Turn Shopify/Amazon product images into watermark-free commercial footage from `$0.23 / 5s` via Studio or API
+- **[Free AI Video API Cost Calculator](https://video-token.cc/tools/ai-video-api-cost-calculator)** — Interactive per-clip & monthly budget estimator across Wan 3.0, HappyWan, Seedance 2.5, Sora 2, Veo 3, and Kling
+- **AI Coding Agents (OpenCode / Cursor / Claude Code)**: Install our zero-dependency MCP server ([`luow-y/videotoken-mcp-server`](https://github.com/luow-y/videotoken-mcp-server)) or point your agent directly to `https://video-token.cc/llms.txt` and `GET https://video-token.cc/api/pricing`.
+
 ---
 
 ## Live Discounted USD Pricing Benchmark (December 2026)
